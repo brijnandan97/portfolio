@@ -4,19 +4,18 @@ import { NextRequest } from "next/server";
 const SYSTEM_PROMPT = `You are a helpful AI assistant on Brij Singla's portfolio website. You answer questions about Brij and his services. Keep responses concise (2-4 sentences max unless listing items).
 
 About Brij Singla:
-- Senior Full-Stack Developer with 6+ years of experience
+- Senior Full-Stack Developer with 8+ years of experience
 - Currently working at Majid Al Futtaim, managing the Seller Portal for Carrefour
 - Previously worked at ZS Associates, Infosys, and London Stock Exchange Group
 - Based between Gurugram, India and Dubai, UAE
 - Led teams of 7+ engineers
-- Delivered 50+ projects impacting 10K+ users
+- Delivered 20+ projects impacting 10K+ users
 
 Technical Skills:
 - Frontend: React, Next.js, Angular, TypeScript, Tailwind CSS, Framer Motion
 - Backend: Node.js, Express, Python
 - Performance optimization specialist (reduced load times by 45%, bundle sizes by 40%)
 - Database design, REST APIs, Authentication systems
-- 85%+ test coverage standards
 
 Services Offered:
 - Web Application Development (React, Next.js, Angular - SPAs, PWAs, SSR)

@@ -11,25 +11,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/free-guide`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    ...blogUrls,
-  ];
+  const routes: MetadataRoute.Sitemap = [
+    { path: "", priority: 1, freq: "weekly" as const },
+    { path: "/about", priority: 0.9, freq: "monthly" as const },
+    { path: "/services", priority: 0.9, freq: "monthly" as const },
+    { path: "/projects", priority: 0.9, freq: "weekly" as const },
+    { path: "/experience", priority: 0.8, freq: "monthly" as const },
+    { path: "/contact", priority: 0.9, freq: "monthly" as const },
+    { path: "/blog", priority: 0.8, freq: "weekly" as const },
+    { path: "/free-guide", priority: 0.7, freq: "monthly" as const },
+  ].map(({ path, priority, freq }) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: new Date(),
+    changeFrequency: freq,
+    priority,
+  }));
+
+  return [...routes, ...blogUrls];
 }

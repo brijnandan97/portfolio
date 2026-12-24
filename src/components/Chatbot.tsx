@@ -22,12 +22,12 @@ const knowledge: KnowledgeEntry[] = [
   {
     keywords: ["skill", "tech", "technology", "stack", "language", "framework", "tool"],
     response:
-      "Brij's tech stack includes:\n\n• Frontend: React, Next.js, Angular, TypeScript, Tailwind CSS, Framer Motion\n• Backend: Node.js, Express, Python\n• Other: REST APIs, Database Design, Authentication, CI/CD, Testing (85%+ coverage)\n\nHe specializes in building high-performance, scalable web applications.",
+      "Brij's tech stack includes:\n\n• Frontend: React, Next.js, Angular, TypeScript, Tailwind CSS, Framer Motion\n• Backend: Node.js, Express, Python\n• Other: REST APIs, Database Design, Authentication, CI/CD\n\nHe specializes in building high-performance, scalable web applications.",
   },
   {
     keywords: ["experience", "work", "company", "career", "job", "year"],
     response:
-      "Brij has 6+ years of professional experience:\n\n• Currently at Majid Al Futtaim — Managing the Seller Portal for Carrefour\n• Previously at ZS Associates, Infosys, and London Stock Exchange Group\n• Led teams of 7+ engineers\n• Delivered 50+ projects impacting 10K+ users\n\nHe brings enterprise-grade engineering practices to every project.",
+      "Brij has 8+ years of professional experience:\n\n• Currently at Majid Al Futtaim — Managing the Seller Portal for Carrefour\n• Previously at ZS Associates, Infosys, and London Stock Exchange Group\n• Led teams of 7+ engineers\n• Delivered 20+ projects impacting 10K+ users\n\nHe brings enterprise-grade engineering practices to every project.",
   },
   {
     keywords: ["service", "offer", "do", "provide", "help", "build"],
@@ -67,7 +67,7 @@ const knowledge: KnowledgeEntry[] = [
   {
     keywords: ["project", "portfolio", "example", "previous", "past", "case"],
     response:
-      "Brij has delivered 50+ projects including:\n\n• Enterprise platforms serving 10K+ users\n• E-commerce solutions with Carrefour's Seller Portal\n• High-performance web apps with 45% load time improvement\n• Applications at companies like ZS Associates & Majid Al Futtaim\n\nCheck out the Projects section on this page for featured work!",
+      "Brij has delivered 20+ projects including:\n\n• Enterprise platforms serving 10K+ users\n• E-commerce solutions with Carrefour's Seller Portal\n• High-performance web apps with 45% load time improvement\n• Applications at companies like ZS Associates & Majid Al Futtaim\n\nCheck out the Projects section on this page for featured work!",
   },
   {
     keywords: ["maintenance", "support", "bug", "fix", "update", "after"],

@@ -219,7 +219,7 @@ Need help implementing these optimizations? Let's talk about your specific perfo
     readTime: "5 min read",
     category: "Business",
     tags: ["Startup", "Tech Stack", "Architecture", "Decision Making"],
-    content: `The tech stack decision haunts founders. Here's a framework I've refined over 50+ projects to make this choice systematically.
+    content: `The tech stack decision haunts founders. Here's a framework I've refined over 20+ projects to make this choice systematically.
 
 ## The Framework: Match Stack to Stage
 
@@ -266,6 +266,6 @@ This stack is:
 
 ## Need Help Deciding?
 
-Every project has unique constraints. I offer free 30-minute discovery calls to help you evaluate your options. No obligations — just honest advice based on 6+ years of building production apps.`,
+Every project has unique constraints. I offer free 30-minute discovery calls to help you evaluate your options. No obligations — just honest advice based on 8+ years of building production apps.`,
   },
 ];

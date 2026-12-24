@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import Link from "next/link";
 
 type Status = "tick" | "cross" | "meh";
 
@@ -18,7 +19,7 @@ const CrossIcon = () => (
 );
 
 const MehIcon = () => (
-  <svg className="w-4 h-4 text-yellow-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <svg className="w-4 h-4 shrink-0" style={{ color: "var(--text-muted)" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 12h14" />
   </svg>
 );
@@ -315,14 +316,11 @@ export default function WhyChooseMe() {
           <p className="mb-6" style={{ color: "var(--text-secondary)" }}>
             Get agency-level quality at freelancer prices — with better communication and faster delivery.
           </p>
-          <motion.a
-            href="#contact"
-            className="btn-primary inline-block"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            Start Your Project
-          </motion.a>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
+            <Link href="/contact" className="btn-primary inline-block">
+              Start Your Project
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>

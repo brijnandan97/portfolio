@@ -16,7 +16,7 @@ const experiences = [
       "Building scalable solutions for multi-region retail operations",
       "Collaborating with cross-functional teams across multiple countries",
     ],
-    color: "#00d4ff",
+    color: "#ffffff",
     current: true,
   },
   {
@@ -29,10 +29,9 @@ const experiences = [
     highlights: [
       "Reduced initial bundle size by 40% with lazy loading",
       "Improved page load speed by 45% and user engagement by 30%",
-      "Achieved 85% code coverage with comprehensive Jest testing",
       "Led team of 7 engineers for Gen-AI product development",
     ],
-    color: "#b84dff",
+    color: "#ffffff",
     current: false,
   },
   {
@@ -47,7 +46,7 @@ const experiences = [
       "Cut development time by 20% with component standardization",
       "Automated M&A tools data pre-processing, saving 15% dev time",
     ],
-    color: "#ff006e",
+    color: "#ffffff",
     current: false,
   },
   {
@@ -62,7 +61,7 @@ const experiences = [
       "Accelerated sprint efficiency by 25% with Agile practices",
       "Reduced bug occurrences by 35% through rigorous testing",
     ],
-    color: "#00ff88",
+    color: "#ffffff",
     current: false,
   },
 ];
@@ -88,12 +87,20 @@ export default function Experience() {
             <span className="text-gradient">Experience</span>
           </h2>
           <p className="max-w-2xl mx-auto text-lg" style={{ color: "var(--text-secondary)" }}>
-            6+ years of delivering impactful solutions at industry-leading companies.
+            8+ years of delivering impactful solutions at industry-leading companies.
           </p>
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-[22px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[2px] bg-gradient-to-b from-neon-blue via-neon-purple to-neon-pink opacity-30" />
+          <div
+            aria-hidden
+            className="absolute left-[22px] md:left-1/2 md:-translate-x-px top-0 bottom-0 w-[1px]"
+            style={{
+              background:
+                "linear-gradient(180deg, transparent 0%, var(--text-heading) 15%, var(--text-heading) 85%, transparent 100%)",
+              opacity: 0.35,
+            }}
+          />
 
           <div className="space-y-8 md:space-y-12">
             {experiences.map((exp, index) => (
@@ -107,10 +114,10 @@ export default function Experience() {
                 }`}
               >
                 <div className="absolute left-[14px] md:left-1/2 md:-translate-x-1/2 w-4 h-4 rounded-full border-2 z-10"
-                  style={{ borderColor: exp.color, background: exp.current ? exp.color : "var(--timeline-dot-bg)" }}
+                  style={{ borderColor: "var(--text-heading)", background: exp.current ? "var(--text-heading)" : "var(--timeline-dot-bg)" }}
                 >
                   {exp.current && (
-                    <span className="absolute inset-0 rounded-full animate-ping opacity-50" style={{ background: exp.color }} />
+                    <span className="absolute inset-0 rounded-full animate-ping opacity-50" style={{ background: "var(--text-heading)" }} />
                   )}
                 </div>
 
@@ -119,14 +126,21 @@ export default function Experience() {
                 }`}>
                   <div className="flex items-center gap-2 mb-1 flex-wrap md:justify-end" style={{ justifyContent: index % 2 === 0 ? undefined : "flex-start" }}>
                     {exp.current && (
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-medium" style={{ background: `${exp.color}20`, color: exp.color }}>
+                      <span
+                        className="text-[10px] px-2 py-0.5 rounded-full font-medium"
+                        style={{
+                          background: "var(--bg-secondary)",
+                          color: "var(--text-heading)",
+                          border: "1px solid var(--border-color)",
+                        }}
+                      >
                         CURRENT
                       </span>
                     )}
                     <span className="text-xs" style={{ color: "var(--text-muted)" }}>{exp.period}</span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-bold" style={{ color: "var(--text-heading)" }}>{exp.role}</h3>
-                  <p className="text-sm font-medium mt-1" style={{ color: exp.color }}>
+                  <p className="text-sm font-medium mt-1" style={{ color: "var(--text-heading)" }}>
                     {exp.company} · {exp.location}
                   </p>
                   <p className="text-xs sm:text-sm mt-3 leading-relaxed" style={{ color: "var(--text-secondary)" }}>
@@ -135,9 +149,9 @@ export default function Experience() {
                   <ul className={`mt-3 sm:mt-4 space-y-2 ${index % 2 === 0 ? "md:text-right" : ""}`}>
                     {exp.highlights.map((h) => (
                       <li key={h} className="text-xs flex items-start gap-2" style={{ color: "var(--text-muted)", justifyContent: index % 2 === 0 ? "flex-end" : "flex-start" }}>
-                        {index % 2 !== 0 && <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: exp.color }} />}
+                        {index % 2 !== 0 && <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: "var(--text-heading)" }} />}
                         <span>{h}</span>
-                        {index % 2 === 0 && <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: exp.color }} />}
+                        {index % 2 === 0 && <span className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0" style={{ background: "var(--text-heading)" }} />}
                       </li>
                     ))}
                   </ul>

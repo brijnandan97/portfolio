@@ -2,6 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
+import Link from "next/link";
 
 interface PricingData {
   starter: string;
@@ -52,13 +53,11 @@ const plans = [
     features: [
       "4-5 pages website",
       "Responsive design",
-      "Basic SEO setup",
       "Contact form integration",
       "1 round of revisions",
       "7-day delivery",
     ],
-    excluded: ["Custom animations", "CMS integration", "E-commerce"],
-    color: "#00d4ff",
+    excluded: ["Custom animations", "E-commerce"],
     popular: false,
   },
   {
@@ -69,15 +68,12 @@ const plans = [
     features: [
       "Multi-page application",
       "Custom animations & interactions",
-      "Advanced SEO optimization",
-      "CMS integration",
       "Performance optimization",
       "3 rounds of revisions",
       "14-day delivery",
       "30-day free support",
     ],
     excluded: [],
-    color: "#b84dff",
     popular: true,
   },
   {
@@ -88,15 +84,12 @@ const plans = [
     features: [
       "Full-stack development",
       "Custom backend & APIs",
-      "E-commerce / SaaS",
       "Database architecture",
-      "CI/CD pipeline setup",
       "Unlimited revisions",
       "Priority support",
       "Dedicated communication",
     ],
     excluded: [],
-    color: "#ff006e",
     popular: false,
   },
 ];
@@ -117,36 +110,44 @@ export default function Pricing() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <span className="text-neon-purple text-sm font-mono tracking-wider uppercase">
-            Pricing
-          </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-3 mb-6" style={{ color: "var(--text-heading)" }}>
-            Transparent{" "}
-            <span className="text-gradient">Pricing</span>
+          <div className="flex justify-center mb-4">
+            <span className="eyebrow">Pricing</span>
+          </div>
+          <h2
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mt-3 mb-6"
+            style={{ color: "var(--text-heading)" }}
+          >
+            Transparent <span className="text-gradient">Pricing</span>
           </h2>
-          <p className="max-w-2xl mx-auto text-lg mb-8" style={{ color: "var(--text-secondary)" }}>
+          <p
+            className="max-w-2xl mx-auto text-lg mb-8"
+            style={{ color: "var(--text-secondary)" }}
+          >
             Clear pricing with no hidden fees. Every project includes clean code,
             documentation, and deployment support.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2 px-2">
-            {Object.entries(regions).map(([key, region]) => (
-              <motion.button
-                key={key}
-                onClick={() => setSelectedRegion(key)}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
-                  selectedRegion === key
-                    ? "bg-neon-blue/20 text-neon-blue border border-neon-blue/50"
-                    : "border"
-                }`}
-                style={selectedRegion !== key ? { background: "var(--bg-card)", borderColor: "var(--border-input)", color: "var(--text-secondary)" } : undefined}
-              >
-                <span className="mr-1 sm:mr-1.5">{region.flag}</span>
-                {region.label}
-              </motion.button>
-            ))}
+            {Object.entries(regions).map(([key, region]) => {
+              const active = selectedRegion === key;
+              return (
+                <motion.button
+                  key={key}
+                  onClick={() => setSelectedRegion(key)}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors"
+                  style={{
+                    background: active ? "var(--text-heading)" : "var(--bg-card)",
+                    color: active ? "var(--bg-primary)" : "var(--text-secondary)",
+                    border: `1px solid ${active ? "var(--text-heading)" : "var(--border-input)"}`,
+                  }}
+                >
+                  <span className="mr-1 sm:mr-1.5">{region.flag}</span>
+                  {region.label}
+                </motion.button>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -158,71 +159,109 @@ export default function Pricing() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.15 }}
               whileHover={{ y: -8 }}
-              className={`glass-card rounded-2xl p-8 flex flex-col relative ${
-                plan.popular ? "ring-1 ring-neon-purple/50" : ""
-              }`}
+              className="glass-card rounded-2xl p-8 flex flex-col relative"
+              style={
+                plan.popular
+                  ? { outline: "1px solid var(--text-heading)", outlineOffset: "-1px" }
+                  : undefined
+              }
             >
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-semibold bg-neon-purple text-white">
-                  MOST POPULAR
+                <div
+                  className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider font-semibold"
+                  style={{ background: "var(--text-heading)", color: "var(--bg-primary)" }}
+                >
+                  Most popular
                 </div>
               )}
 
               <div className="mb-6">
-                <h3 className="text-xl font-bold mb-1" style={{ color: "var(--text-heading)" }}>{plan.name}</h3>
-                <p className="text-sm" style={{ color: "var(--text-muted)" }}>{plan.description}</p>
+                <h3 className="text-xl font-bold mb-1" style={{ color: "var(--text-heading)" }}>
+                  {plan.name}
+                </h3>
+                <p className="text-sm" style={{ color: "var(--text-muted)" }}>
+                  {plan.description}
+                </p>
               </div>
 
-              <div className="mb-6">
+              <div className="mb-6 flex items-baseline gap-2">
                 <motion.span
                   key={`${selectedRegion}-${plan.key}`}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="text-4xl font-bold"
-                  style={{ color: plan.color }}
+                  className="font-display font-bold leading-none"
+                  style={{
+                    color: "var(--text-heading)",
+                    fontSize: "clamp(32px, 4vw, 44px)",
+                    letterSpacing: "-0.02em",
+                  }}
                 >
-                  {currentPricing.symbol}{currentPricing[plan.key]}
+                  {currentPricing.symbol}
+                  {currentPricing[plan.key]}
                 </motion.span>
-                <span className="text-sm ml-2" style={{ color: "var(--text-muted)" }}>/{plan.period}</span>
+                <span className="text-sm" style={{ color: "var(--text-muted)" }}>
+                  /{plan.period}
+                </span>
               </div>
 
               <ul className="space-y-3 mb-8 flex-grow">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3 text-sm" style={{ color: "var(--text-primary)" }}>
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3 text-sm"
+                    style={{ color: "var(--text-primary)" }}
+                  >
                     <svg
-                      className="w-4 h-4 flex-shrink-0"
-                      style={{ color: plan.color }}
+                      className="w-4 h-4 flex-shrink-0 mt-0.5"
+                      style={{ color: "var(--text-heading)" }}
                       fill="none"
                       stroke="currentColor"
+                      strokeWidth="2.2"
                       viewBox="0 0 24 24"
                     >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
-                    {feature}
+                    <span>{feature}</span>
                   </li>
                 ))}
                 {plan.excluded.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3 text-sm" style={{ color: "var(--text-muted)" }}>
-                    <svg className="w-4 h-4 flex-shrink-0" style={{ color: "var(--text-muted)" }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3 text-sm"
+                    style={{ color: "var(--text-muted)" }}
+                  >
+                    <svg
+                      className="w-4 h-4 flex-shrink-0 mt-0.5"
+                      style={{ color: "var(--text-muted)" }}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
-                    {feature}
+                    <span>{feature}</span>
                   </li>
                 ))}
               </ul>
 
-              <a
-                href="#contact"
-                className={`w-full text-center py-3 rounded-xl font-semibold transition-all text-sm ${
-                  plan.popular
-                    ? "btn-primary"
-                    : "border hover:border-neon-blue/50 hover:text-neon-blue"
-                }`}
-                style={plan.popular ? { borderRadius: "12px" } : { borderColor: "var(--border-input)", color: "var(--text-primary)" }}
-              >
-                Get Started
-              </a>
+              {plan.popular ? (
+                <Link href="/contact" className="btn-primary w-full !rounded-xl justify-center">
+                  Get started
+                </Link>
+              ) : (
+                <Link
+                  href="/contact"
+                  className="w-full text-center py-3 rounded-xl font-semibold transition-colors text-sm block border"
+                  style={{
+                    borderColor: "var(--border-input)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  Get started
+                </Link>
+              )}
             </motion.div>
           ))}
         </div>
