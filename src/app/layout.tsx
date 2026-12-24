@@ -38,17 +38,17 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   // QW-03: commercial + geographic intent in title (India-first)
-  title: "Full-Stack Developer India | React, Next.js — Brij Singla",
+  title: "Grow Business with Brij",
   // I-R3: shortened from 193 → 149 chars to fit SERP snippet (155-160 cap)
   description:
-    "Hire a senior full-stack developer. React, Next.js, Angular, Node.js. 8+ years at Majid Al Futtaim and ZS Associates. Based in Dubai, serving India.",
+    "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
   metadataBase: new URL("https://brijsingla.dev"),
   alternates: { canonical: "/" },
   // QW-10: meta keywords removed (ignored by Google, served no purpose)
   openGraph: {
-    title: "Full-Stack Developer India | React, Next.js — Brij Singla",
+    title: "Grow Business with Brij",
     description:
-      "Hire a senior full-stack developer. React, Next.js, Node.js. 8+ years at Majid Al Futtaim and ZS Associates. Based in Dubai, serving India.",
+      "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
     type: "website",
     url: "https://brijsingla.dev",
     locale: "en_US",
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Full-Stack Developer India | React, Next.js — Brij Singla",
+    title: "Grow Business with Brij",
     description:
-      "Hire a senior full-stack developer. React, Next.js, Node.js. 8+ years at Majid Al Futtaim and ZS Associates.",
+      "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
     creator: "@brij_singla",
   },
   robots: {
