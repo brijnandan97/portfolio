@@ -118,7 +118,7 @@ export default function About() {
               the pixel to the database.
             </p>
             <div className="mt-6 flex items-center gap-4 justify-center md:justify-start">
-              <span className="readout">/ GURUGRAM, IND</span>
+              <span className="readout">/ DUBAI, UAE</span>
               <span className="readout" style={{ color: "var(--accent-primary)" }}>/ AVAILABLE</span>
             </div>
           </motion.div>

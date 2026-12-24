@@ -151,7 +151,7 @@ export default function Footer() {
                   +91 7018289620
                 </a>
               </li>
-              <li>Gurugram, India</li>
+              <li>Dubai, UAE</li>
             </ul>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="inline-block mt-5">
               <Link href="/contact" className="btn-primary inline-flex text-sm !py-2.5 !px-5">

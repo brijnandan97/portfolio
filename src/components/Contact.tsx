@@ -147,7 +147,7 @@ const channels = [
   },
   {
     label: "Location",
-    value: "Gurugram, India",
+    value: "Dubai, UAE",
     href: null,
     color: "#ffffff",
     icon: (

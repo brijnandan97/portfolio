@@ -52,7 +52,7 @@ const knowledge: KnowledgeEntry[] = [
   {
     keywords: ["freelance", "available", "availability", "remote", "location", "where", "based", "timezone"],
     response:
-      "Brij is currently available for freelance projects! He's based between Gurugram, India and Dubai, UAE but works with clients globally. He's comfortable with different time zones and uses async communication tools effectively.",
+      "Brij is currently available for freelance projects! He's based in Dubai, UAE but works with clients globally. He's comfortable with different time zones and uses async communication tools effectively.",
   },
   {
     keywords: ["react", "next", "nextjs", "angular", "frontend", "front-end"],

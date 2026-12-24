@@ -10,9 +10,9 @@ const faqs = [
       "It depends on the scope. A landing page takes 1-2 weeks. A full web application can range from 3-8 weeks. I provide detailed timelines after our initial discovery call.",
   },
   {
-    question: "Do you work with clients outside India?",
+    question: "Do you work with clients outside UAE?",
     answer:
-      "Absolutely! I work with clients globally. Currently based between Gurugram, India and Dubai, UAE. I'm comfortable with different time zones and use async communication tools effectively.",
+      "Absolutely! I work with clients globally. Currently based in Dubai, UAE. I'm comfortable with different time zones and use async communication tools effectively.",
   },
   {
     question: "What technologies do you prefer?",

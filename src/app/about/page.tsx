@@ -8,7 +8,7 @@ import PageTransition from "@/components/PageTransition";
 export const metadata: Metadata = {
   title: "About · Brij Singla",
   description:
-    "Senior full-stack developer with 8+ years across React, Next.js, Angular, and Node.js. Based in Gurugram, India.",
+    "Senior full-stack developer with 8+ years across React, Next.js, Angular, and Node.js. Based in Dubai, UAE.",
   alternates: { canonical: "/about" },
 };
 

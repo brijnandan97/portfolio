@@ -39,7 +39,7 @@ export default function Hero() {
           <span>/ 4K · RAW</span>
         </div>
         <div className="flex items-center gap-4">
-          <span>GURUGRAM, IND</span>
+          <span>DUBAI, UAE</span>
           <span className="readout--signal">LIVE</span>
         </div>
       </div>

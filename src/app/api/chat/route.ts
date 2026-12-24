@@ -7,7 +7,7 @@ About Brij Singla:
 - Senior Full-Stack Developer with 8+ years of experience
 - Currently working at Majid Al Futtaim, managing the Seller Portal for Carrefour
 - Previously worked at ZS Associates, Infosys, and London Stock Exchange Group
-- Based between Gurugram, India and Dubai, UAE
+- Based in Dubai, UAE
 - Led teams of 7+ engineers
 - Delivered 20+ projects impacting 10K+ users
 

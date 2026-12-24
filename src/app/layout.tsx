@@ -14,7 +14,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Building websites · Brij Singla",
   description:
-    "Building websites that ship. I'm Brij — a senior full-stack developer with 8+ years across React, Next.js, Angular and Node.js. Based in Gurugram, India.",
+    "Building websites that ship. I'm Brij — a senior full-stack developer with 8+ years across React, Next.js, Angular and Node.js. Based in Dubai, UAE.",
   metadataBase: new URL("https://brijsingla.dev"),
   alternates: { canonical: "/" },
   keywords: [
@@ -59,7 +59,7 @@ const jsonLd = {
   url: "https://brijsingla.dev",
   telephone: "+91-7018289620",
   email: "brijnandan9711@gmail.com",
-  address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressCountry: "IN" },
+  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
   sameAs: [
     "https://www.linkedin.com/in/brij-singla-9b567016a/",
     "https://www.instagram.com/brij_singla/",
