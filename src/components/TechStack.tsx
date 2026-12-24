@@ -7,39 +7,48 @@ const techCategories = [
   {
     title: "Frontend",
     techs: [
-      { name: "React", color: "#61DAFB" },
+      { name: "React", color: "#ffffff" },
       { name: "Next.js", color: "#ffffff" },
-      { name: "Angular", color: "#DD0031" },
-      { name: "TypeScript", color: "#3178C6" },
-      { name: "JavaScript", color: "#F7DF1E" },
-      { name: "Tailwind CSS", color: "#06B6D4" },
-      { name: "HTML5", color: "#E34F26" },
-      { name: "CSS3", color: "#1572B6" },
+      { name: "Angular", color: "#ffffff" },
+      { name: "TypeScript", color: "#ffffff" },
+      { name: "JavaScript", color: "#ffffff" },
+      { name: "Tailwind CSS", color: "#ffffff" },
+      { name: "HTML5", color: "#ffffff" },
+      { name: "CSS3", color: "#ffffff" },
     ],
   },
   {
     title: "Backend",
     techs: [
-      { name: "Node.js", color: "#339933" },
+      { name: "Node.js", color: "#ffffff" },
       { name: "Express.js", color: "#ffffff" },
-      { name: "Python", color: "#3776AB" },
-      { name: "REST APIs", color: "#00d4ff" },
-      { name: "PostgreSQL", color: "#4169E1" },
-      { name: "MySQL", color: "#4479A1" },
-      { name: "MongoDB", color: "#47A248" },
+      { name: "Python", color: "#ffffff" },
+      { name: "REST APIs", color: "#ffffff" },
+      { name: "PostgreSQL", color: "#ffffff" },
+      { name: "MySQL", color: "#ffffff" },
+      { name: "MongoDB", color: "#ffffff" },
+      { name: "Supabase", color: "#ffffff" },
+    ],
+  },
+  {
+    title: "Infra & Services",
+    techs: [
+      { name: "Render", color: "#ffffff" },
+      { name: "Resend", color: "#ffffff" },
+      { name: "Vercel", color: "#ffffff" },
+      { name: "Git", color: "#ffffff" },
+      { name: "Docker", color: "#ffffff" },
     ],
   },
   {
     title: "Tools & Others",
     techs: [
-      { name: "Git", color: "#F05032" },
-      { name: "Docker", color: "#2496ED" },
-      { name: "Jest", color: "#C21325" },
-      { name: "Vite", color: "#646CFF" },
-      { name: "D3.js", color: "#F9A03C" },
-      { name: "MobX", color: "#FF9955" },
-      { name: "Material-UI", color: "#007FFF" },
-      { name: "Figma", color: "#F24E1E" },
+      { name: "Jest", color: "#ffffff" },
+      { name: "Vite", color: "#ffffff" },
+      { name: "D3.js", color: "#ffffff" },
+      { name: "MobX", color: "#ffffff" },
+      { name: "Material-UI", color: "#ffffff" },
+      { name: "Figma", color: "#ffffff" },
     ],
   },
 ];
@@ -65,7 +74,7 @@ export default function TechStack() {
             <span className="text-gradient">Master</span>
           </h2>
           <p className="max-w-2xl mx-auto text-lg" style={{ color: "var(--text-secondary)" }}>
-            A versatile tech stack refined over 6+ years of building production applications.
+            A versatile tech stack refined over 8+ years of building production applications.
           </p>
         </motion.div>
 
@@ -92,10 +101,10 @@ export default function TechStack() {
                       delay: catIndex * 0.2 + i * 0.05,
                     }}
                     whileHover={{
-                      scale: 1.1,
-                      boxShadow: `0 0 20px ${tech.color}40`,
+                      scale: 1.05,
+                      borderColor: "var(--text-heading)",
                     }}
-                    className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl border text-xs sm:text-sm font-medium cursor-default transition-colors hover:border-opacity-50"
+                    className="px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl border text-xs sm:text-sm font-medium cursor-default transition-colors"
                     style={{
                       borderColor: "var(--border-input)",
                       background: "var(--bg-secondary)",
@@ -104,7 +113,7 @@ export default function TechStack() {
                   >
                     <span
                       className="inline-block w-2 h-2 rounded-full mr-2"
-                      style={{ background: tech.color }}
+                      style={{ background: "var(--text-heading)" }}
                     />
                     {tech.name}
                   </motion.div>

@@ -172,7 +172,7 @@ export default function BlogArticle({ post }: { post: BlogPost }) {
           I help businesses build scalable, high-performance web applications.
           Let&apos;s discuss your needs.
         </p>
-        <Link href="/#contact" className="btn-primary text-sm inline-block">
+        <Link href="/contact" className="btn-primary text-sm inline-block">
           Get in Touch
         </Link>
       </div>

@@ -6,235 +6,261 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useTheme } from "./ThemeProvider";
 
+type NavLink = { name: string; href: string };
+
 const navLinks = [
-  { name: "Home", href: "/#home" },
-  { name: "About", href: "/#about" },
-  { name: "Services", href: "/#services" },
-  { name: "Experience", href: "/#experience" },
-  { name: "Projects", href: "/#projects" },
-  { name: "Blog", href: "/blog" },
-  { name: "Contact", href: "/#contact" },
+  { name: "Home", href: "/" },
+  { name: "Work", href: "/projects" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Experience", href: "/experience" },
+  { name: "Contact", href: "/contact" },
 ];
 
 function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, mounted } = useTheme();
 
   return (
-    <motion.button
+    <button
+      type="button"
       onClick={toggleTheme}
-      className="relative w-9 h-9 rounded-full flex items-center justify-center border transition-colors"
-      style={{
-        borderColor: "var(--border-input)",
-        background: "var(--bg-card)",
-      }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      className="w-9 h-9 rounded-full flex items-center justify-center transition-colors"
+      style={{ color: "var(--text-secondary)" }}
+      aria-label={mounted ? `Switch to ${theme === "dark" ? "light" : "dark"} theme` : "Toggle theme"}
+      suppressHydrationWarning
     >
-      <AnimatePresence mode="wait">
-        {theme === "dark" ? (
-          <motion.svg
-            key="sun"
-            initial={{ rotate: -90, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: 90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="w-[18px] h-[18px] text-neon-blue"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-            />
-          </motion.svg>
-        ) : (
-          <motion.svg
-            key="moon"
-            initial={{ rotate: 90, opacity: 0 }}
-            animate={{ rotate: 0, opacity: 1 }}
-            exit={{ rotate: -90, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="w-[18px] h-[18px] text-neon-purple"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            />
-          </motion.svg>
-        )}
-      </AnimatePresence>
-    </motion.button>
+      {!mounted ? (
+        <svg
+          aria-hidden
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+        </svg>
+      ) : (
+        <AnimatePresence mode="wait">
+          {theme === "dark" ? (
+            <motion.svg
+              key="sun"
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </motion.svg>
+          ) : (
+            <motion.svg
+              key="moon"
+              initial={{ rotate: 90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: -90, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </motion.svg>
+          )}
+        </AnimatePresence>
+      )}
+    </button>
   );
 }
 
-function NavLink({
-  href,
-  isHome,
-  className,
-  style,
-  onClick,
-  children,
-}: {
-  href: string;
-  isHome: boolean;
-  className?: string;
-  style?: React.CSSProperties;
-  onClick?: () => void;
-  children: React.ReactNode;
-}) {
-  const isHashLink = href.startsWith("/#");
+function isActive(href: string, pathname: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href + "/");
+}
 
-  if (isHashLink && isHome) {
-    return (
-      <a href={href.replace("/", "")} className={className} style={style} onClick={onClick}>
-        {children}
-      </a>
-    );
-  }
-
-  if (isHashLink && !isHome) {
-    return (
-      <Link href={href} className={className} style={style} onClick={onClick}>
-        {children}
-      </Link>
-    );
-  }
+function DesktopNavLinks({ pathname, links }: { pathname: string; links: NavLink[] }) {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <Link href={href} className={className} style={style} onClick={onClick}>
-      {children}
-    </Link>
+    <div
+      className="hidden md:flex items-center relative"
+      onMouseLeave={() => setHoveredIndex(null)}
+    >
+      {links.map((link, i) => {
+        const active = isActive(link.href, pathname);
+        return (
+          <Link
+            key={link.name}
+            href={link.href}
+            className="relative px-4 py-2 text-sm font-medium transition-colors rounded-full"
+            style={{ color: active ? "var(--text-heading)" : "var(--text-secondary)" }}
+            onMouseEnter={() => setHoveredIndex(i)}
+          >
+            {hoveredIndex === i && (
+              <motion.span
+                layoutId="nav-hover-pill"
+                aria-hidden
+                className="absolute inset-0 rounded-full"
+                style={{ background: "var(--bg-card)", border: "1px solid var(--border-color)" }}
+                transition={{ type: "spring", stiffness: 420, damping: 36 }}
+              />
+            )}
+            {active && (
+              <motion.span
+                layoutId="nav-active-pill"
+                aria-hidden
+                className="absolute inset-0 rounded-full"
+                style={{
+                  background: "var(--accent-gradient)",
+                  opacity: 0.22,
+                  border: "1px solid var(--border-color-hover)",
+                }}
+                transition={{ type: "spring", stiffness: 380, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-1.5">
+              {active && (
+                <span
+                  aria-hidden
+                  className="w-1 h-1 rounded-full"
+                  style={{ background: "var(--accent-primary)", boxShadow: "0 0 8px var(--accent-primary)" }}
+                />
+              )}
+              {link.name}
+            </span>
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  useEffect(() => { setMobileOpen(false); }, [pathname]);
 
   return (
     <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "backdrop-blur-xl border-b"
-          : "bg-transparent"
-      }`}
-      style={scrolled ? { background: "var(--nav-bg)", borderColor: "var(--border-color)", boxShadow: "var(--nav-shadow)" } : undefined}
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed top-4 sm:top-6 left-0 right-0 z-50 flex justify-center pointer-events-none px-4"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
-        <Link href="/">
-          <motion.span
-            className="text-2xl font-bold text-gradient cursor-pointer"
-            whileHover={{ scale: 1.05 }}
-          >
-            BS.
-          </motion.span>
+      <div
+        className="pointer-events-auto flex items-center gap-1 px-2 py-2 rounded-full"
+        style={{
+          background: "var(--nav-bg)",
+          backdropFilter: "blur(24px)",
+          WebkitBackdropFilter: "blur(24px)",
+          boxShadow: "var(--nav-shadow)",
+          border: "1px solid var(--border-color)",
+        }}
+      >
+        <Link
+          href="/"
+          className="font-display font-bold text-lg flex items-baseline gap-0.5 px-3 sm:px-4 lowercase tracking-tight"
+          style={{ color: "var(--text-heading)" }}
+        >
+          brij<span style={{ color: "var(--accent-primary)" }}>.</span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.name}
-              href={link.href}
-              isHome={isHome}
-              className="text-sm font-medium transition-colors relative group"
-              style={{ color: "var(--text-secondary)" }}
-            >
-              {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-neon-blue group-hover:w-full transition-all duration-300" />
-            </NavLink>
-          ))}
+        <DesktopNavLinks pathname={pathname} links={navLinks} />
+
+
+        <div className="hidden md:flex items-center gap-1 pl-2 ml-1" style={{ borderLeft: "1px solid var(--border-color)" }}>
           <ThemeToggle />
-          <NavLink
-            href="/#contact"
-            isHome={isHome}
-            className="btn-primary text-sm"
-            style={{ padding: "10px 24px" }}
+          <Link
+            href="/contact"
+            data-cursor="START"
+            className="inline-flex items-center gap-1.5 ml-1 py-1.5 px-3.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors whitespace-nowrap"
+            style={{
+              fontFamily: "var(--font-display)",
+              background: "var(--text-heading)",
+              color: "var(--bg-primary)",
+              border: "1px solid var(--text-heading)",
+            }}
           >
-            Hire Me
-          </NavLink>
+            Start a project
+          </Link>
         </div>
 
-        <div className="md:hidden flex items-center gap-3">
+        <div className="md:hidden flex items-center gap-1">
           <ThemeToggle />
           <button
-            className="flex flex-col gap-1.5 p-2"
+            type="button"
+            className="w-9 h-9 flex flex-col justify-center items-center gap-1.5"
+            style={{ color: "var(--text-heading)" }}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
           >
             <motion.span
-              animate={mobileOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
-              className="w-6 h-0.5 bg-neon-blue block"
+              animate={mobileOpen ? { rotate: 45, y: 4 } : { rotate: 0, y: 0 }}
+              className="w-4 h-0.5 block bg-current"
             />
             <motion.span
               animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="w-6 h-0.5 bg-neon-purple block"
+              className="w-4 h-0.5 block bg-current"
             />
             <motion.span
-              animate={mobileOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
-              className="w-6 h-0.5 bg-neon-pink block"
+              animate={mobileOpen ? { rotate: -45, y: -4 } : { rotate: 0, y: 0 }}
+              className="w-4 h-0.5 block bg-current"
             />
           </button>
         </div>
       </div>
 
+      {/* Mobile dropdown */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden backdrop-blur-xl border-b overflow-hidden"
-            style={{ background: "var(--nav-bg)", borderColor: "var(--border-color)" }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="md:hidden pointer-events-auto absolute top-16 left-4 right-4 rounded-2xl overflow-hidden"
+            style={{
+              background: "var(--nav-bg)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
+              boxShadow: "var(--nav-shadow)",
+              border: "1px solid var(--border-color)",
+            }}
           >
-            <div className="px-6 py-4 flex flex-col gap-4">
-              {navLinks.map((link, i) => (
-                <motion.div
-                  key={link.name}
-                  initial={{ x: -20, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.1 }}
-                >
-                  <NavLink
-                    href={link.href}
-                    isHome={isHome}
-                    className="hover:text-neon-blue transition-colors py-2 block"
-                    style={{ color: "var(--text-secondary)" }}
-                    onClick={() => setMobileOpen(false)}
+            <ul className="py-3 px-2 flex flex-col">
+              {navLinks.map((link, i) => {
+                const active = isActive(link.href, pathname);
+                return (
+                  <motion.li
+                    key={link.name}
+                    initial={{ x: -20, opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    transition={{ delay: i * 0.04 }}
                   >
-                    {link.name}
-                  </NavLink>
-                </motion.div>
-              ))}
-              <NavLink
-                href="/#contact"
-                isHome={isHome}
-                className="btn-primary text-center text-sm"
-                style={{ padding: "12px 24px" }}
+                    <Link
+                      href={link.href}
+                      className="block py-3 px-4 rounded-xl"
+                      style={{
+                        color: active ? "var(--text-heading)" : "var(--text-secondary)",
+                        background: active ? "var(--bg-card)" : "transparent",
+                      }}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {link.name}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+              <Link
+                href="/contact"
+                className="btn-primary mt-2 mx-2 justify-center"
                 onClick={() => setMobileOpen(false)}
               >
-                Hire Me
-              </NavLink>
-            </div>
+                Start a project
+              </Link>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>

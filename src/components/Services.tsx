@@ -10,7 +10,7 @@ const services = [
     description:
       "Custom web apps built with React, Next.js, or Angular. Scalable architecture, responsive design, and blazing-fast performance.",
     features: ["Single Page Apps", "Progressive Web Apps", "Server-Side Rendering"],
-    color: "#00d4ff",
+    color: "#ffffff",
   },
   {
     icon: "🛒",
@@ -18,7 +18,7 @@ const services = [
     description:
       "Full-featured e-commerce platforms with payment integration, inventory management, and optimized checkout flows.",
     features: ["Custom Storefronts", "Payment Integration", "Admin Dashboards"],
-    color: "#b84dff",
+    color: "#ffffff",
   },
   {
     icon: "📱",
@@ -26,7 +26,7 @@ const services = [
     description:
       "Pixel-perfect, mobile-first interfaces that look stunning on every device. Smooth animations and intuitive user experiences.",
     features: ["Mobile-First Design", "Micro-interactions", "Accessibility"],
-    color: "#ff006e",
+    color: "#ffffff",
   },
   {
     icon: "⚡",
@@ -34,7 +34,7 @@ const services = [
     description:
       "Speed up your existing applications. Code splitting, lazy loading, caching strategies, and Core Web Vitals optimization.",
     features: ["Load Time Reduction", "SEO Optimization", "Bundle Optimization"],
-    color: "#00ff88",
+    color: "#ffffff",
   },
   {
     icon: "🔧",
@@ -42,7 +42,7 @@ const services = [
     description:
       "RESTful APIs and backend services with Node.js and Python. Database design, authentication, and third-party integrations.",
     features: ["REST APIs", "Database Design", "Authentication"],
-    color: "#00d4ff",
+    color: "#ffffff",
   },
   {
     icon: "🎯",
@@ -50,7 +50,7 @@ const services = [
     description:
       "Architecture reviews, code audits, and technical mentorship. Make informed decisions about your tech stack and development strategy.",
     features: ["Code Reviews", "Architecture Design", "Team Mentorship"],
-    color: "#b84dff",
+    color: "#ffffff",
   },
 ];
 

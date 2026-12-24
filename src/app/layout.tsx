@@ -1,87 +1,75 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeProvider from "@/components/ThemeProvider";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import AuroraBackground from "@/components/AuroraBackground";
+import ScrollProgress from "@/components/ScrollProgress";
+import FloatingCTA from "@/components/FloatingCTA";
+import GrainOverlay from "@/components/GrainOverlay";
+import ViewfinderCursor from "@/components/ViewfinderCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Brij Singla | Senior Full-Stack Developer | Web Development Services",
+  title: "Building websites · Brij Singla",
   description:
-    "Senior Full-Stack Developer with 6+ years of experience building scalable, high-performance web applications. Specializing in React, Next.js, Angular, and Node.js. Let's build your next project together.",
+    "Building websites that ship. I'm Brij — a senior full-stack developer with 8+ years across React, Next.js, Angular and Node.js. Based in Gurugram, India.",
+  metadataBase: new URL("https://brijsingla.dev"),
+  alternates: { canonical: "/" },
   keywords: [
-    "web developer",
+    "building websites",
     "full-stack developer",
-    "React developer",
-    "Next.js developer",
-    "freelance developer",
-    "website development",
-    "frontend developer",
+    "React developer India",
+    "Next.js freelancer",
+    "web development consultancy",
     "Brij Singla",
     "hire React developer",
-    "freelance web developer India",
-    "Next.js freelancer",
-    "web app development services",
+    "web application development",
   ],
-  metadataBase: new URL("https://brijsingla.dev"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: "Brij Singla | Senior Full-Stack Developer",
+    title: "Building websites · Brij Singla",
     description:
-      "6+ years of experience building scalable web applications. Let's bring your vision to life.",
+      "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
     type: "website",
+    url: "https://brijsingla.dev",
     locale: "en_US",
-    siteName: "Brij Singla - Web Developer",
+    siteName: "brij.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brij Singla | Senior Full-Stack Developer",
+    title: "Building websites · Brij Singla",
     description:
-      "6+ years of experience building scalable web applications. Let's bring your vision to life.",
+      "Building websites that ship. Full-stack web development for founders and businesses.",
+    creator: "@brij_singla",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
   },
 };
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Brij Singla - Web Development Services",
+  name: "Brij Singla · Web Development Consultancy",
   description:
-    "Senior Full-Stack Developer offering web application development, e-commerce solutions, performance optimization, and technical consulting.",
+    "Web application development, performance optimization, UI/UX and technical consulting for founders and small teams.",
   url: "https://brijsingla.dev",
-  telephone: "+917018289620",
+  telephone: "+91-7018289620",
   email: "brijnandan9711@gmail.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Gurugram",
-    addressCountry: "IN",
-  },
+  address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressCountry: "IN" },
+  sameAs: [
+    "https://www.linkedin.com/in/brij-singla-9b567016a/",
+    "https://www.instagram.com/brij_singla/",
+    "https://github.com/brijnandan97",
+  ],
   founder: {
     "@type": "Person",
     name: "Brij Singla",
     jobTitle: "Senior Full-Stack Developer",
-    knowsAbout: [
-      "React",
-      "Next.js",
-      "Angular",
-      "TypeScript",
-      "Node.js",
-      "Web Performance Optimization",
-    ],
-    worksFor: {
-      "@type": "Organization",
-      name: "Majid Al Futtaim",
-    },
+    knowsAbout: ["React", "Next.js", "Angular", "TypeScript", "Node.js", "Web Performance"],
   },
   serviceType: [
     "Web Application Development",
@@ -95,6 +83,21 @@ const jsonLd = {
   priceRange: "$$",
 };
 
+const noFlashScript = `
+(function() {
+  try {
+    var stored = localStorage.getItem('theme');
+    if (stored === 'dark' || stored === 'light') {
+      document.documentElement.setAttribute('data-theme', stored);
+      return;
+    }
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } catch(e) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -105,35 +108,33 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme');
-                  if (theme) {
-                    document.documentElement.setAttribute('data-theme', theme);
-                  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-                    document.documentElement.setAttribute('data-theme', 'light');
-                  }
-                } catch(e) {}
-              })();
-            `,
-          }}
-        />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <Script id="no-flash-theme" strategy="beforeInteractive">
+          {noFlashScript}
+        </Script>
+        <Script id="jsonld-brij" type="application/ld+json" strategy="beforeInteractive">
+          {JSON.stringify(jsonLd)}
+        </Script>
         <ThemeProvider>
-          {children}
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-md"
+            style={{ background: "var(--text-heading)", color: "var(--bg-primary)" }}
+          >
+            Skip to content
+          </a>
+          <AuroraBackground />
+          <ViewfinderCursor />
+          <GrainOverlay />
+          <ScrollProgress />
+          <Navbar />
+          <main id="main" className="relative z-10 min-h-screen">
+            {children}
+          </main>
+          <Footer />
+          <FloatingCTA />
         </ThemeProvider>
         <Analytics />
       </body>
