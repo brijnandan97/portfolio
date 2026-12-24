@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Hire a Freelance Developer vs Agency",
+      "url": "https://brijsingla.dev/blog/hire-freelance-developer-vs-agency",
+      "datePublished": "2024-11-10",
+      "dateModified": "2024-11-10",
+      "author": {
+        "@type": "Person",
+        "@id": "https://brijsingla.dev/#person",
+        "name": "Brij Singla",
+        "url": "https://brijsingla.dev/about"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://brijsingla.dev/#person"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brijsingla.dev/blog/hire-freelance-developer-vs-agency"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://brijsingla.dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://brijsingla.dev/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hire a Freelance Developer vs Agency",
+          "item": "https://brijsingla.dev/blog/hire-freelance-developer-vs-agency"
+        }
+      ]
+    }
+  ]
+}

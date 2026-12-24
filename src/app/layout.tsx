@@ -12,25 +12,17 @@ import ViewfinderCursor from "@/components/ViewfinderCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Building websites · Brij Singla",
+  // QW-03: commercial + geographic intent in title (India-first)
+  title: "Full-Stack Developer India | React, Next.js — Brij Singla",
   description:
-    "Building websites that ship. I'm Brij — a senior full-stack developer with 8+ years across React, Next.js, Angular and Node.js. Based in Dubai, UAE.",
+    "Hire a senior full-stack developer for your web product. React, Next.js, Angular, Node.js. 8+ years across Majid Al Futtaim, ZS Associates, Infosys. Based in Dubai, serving India and worldwide.",
   metadataBase: new URL("https://brijsingla.dev"),
   alternates: { canonical: "/" },
-  keywords: [
-    "building websites",
-    "full-stack developer",
-    "React developer India",
-    "Next.js freelancer",
-    "web development consultancy",
-    "Brij Singla",
-    "hire React developer",
-    "web application development",
-  ],
+  // QW-10: meta keywords removed (ignored by Google, served no purpose)
   openGraph: {
-    title: "Building websites · Brij Singla",
+    title: "Full-Stack Developer India | React, Next.js — Brij Singla",
     description:
-      "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
+      "Hire a senior full-stack developer for your web product. React, Next.js, Node.js. 8+ years, serving India and worldwide.",
     type: "website",
     url: "https://brijsingla.dev",
     locale: "en_US",
@@ -38,49 +30,115 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Building websites · Brij Singla",
+    title: "Full-Stack Developer India | React, Next.js — Brij Singla",
     description:
-      "Building websites that ship. Full-stack web development for founders and businesses.",
+      "Hire a senior full-stack developer for your web product. React, Next.js, Node.js. 8+ years, serving India and worldwide.",
     creator: "@brij_singla",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large", "max-snippet": -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
+// QW-04: @graph with top-level Person + ProfessionalService + WebSite/SearchAction.
+// Person is referenced from ProfessionalService.founder via @id so entity resolution
+// works for both Knowledge Panels and AI engines.
+// QW-07: Instagram added to sameAs.
+// Phone kept at +91 per India-first targeting; address stays Dubai (physical base).
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Brij Singla · Web Development Consultancy",
-  description:
-    "Web application development, performance optimization, UI/UX and technical consulting for founders and small teams.",
-  url: "https://brijsingla.dev",
-  telephone: "+91-7018289620",
-  email: "brijnandan9711@gmail.com",
-  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
-  sameAs: [
-    "https://www.linkedin.com/in/brij-singla-9b567016a/",
-    "https://www.instagram.com/brij_singla/",
-    "https://github.com/brijnandan97",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://brijsingla.dev/#brij",
+      name: "Brij Singla",
+      givenName: "Brij",
+      familyName: "Singla",
+      jobTitle: "Senior Full-Stack Developer",
+      description:
+        "Senior full-stack developer with 8+ years of experience across React, Next.js, Angular, Node.js. Previously at Majid Al Futtaim, ZS Associates and Infosys.",
+      url: "https://brijsingla.dev",
+      image: "https://brijsingla.dev/profile.png",
+      email: "mailto:brijnandan9711@gmail.com",
+      telephone: "+91-7018289620",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dubai",
+        addressCountry: "AE",
+      },
+      knowsAbout: [
+        "React",
+        "Next.js",
+        "Angular",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Python",
+        "Tailwind CSS",
+        "PostgreSQL",
+        "Supabase",
+        "Web Performance",
+        "UI/UX",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/in/brij-singla-9b567016a/",
+        "https://www.instagram.com/brij_singla/",
+        "https://github.com/brijnandan97",
+      ],
+      worksFor: {
+        "@type": "Organization",
+        name: "Majid Al Futtaim",
+      },
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://brijsingla.dev/#service",
+      name: "Brij Singla — Web Development Consultancy",
+      description:
+        "Web application development, performance optimization, UI/UX and technical consulting for founders and small teams.",
+      url: "https://brijsingla.dev",
+      telephone: "+91-7018289620",
+      email: "mailto:brijnandan9711@gmail.com",
+      image: "https://brijsingla.dev/opengraph-image",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dubai",
+        addressCountry: "AE",
+      },
+      areaServed: [
+        { "@type": "Country", name: "India" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "Place", name: "Worldwide" },
+      ],
+      founder: { "@id": "https://brijsingla.dev/#brij" },
+      provider: { "@id": "https://brijsingla.dev/#brij" },
+      serviceType: [
+        "Web Application Development",
+        "E-Commerce Development",
+        "Performance Optimization",
+        "UI/UX Development",
+        "API Development",
+        "Technical Consulting",
+      ],
+      priceRange: "$$",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brijsingla.dev/#website",
+      url: "https://brijsingla.dev",
+      name: "brij.",
+      publisher: { "@id": "https://brijsingla.dev/#brij" },
+      inLanguage: "en",
+    },
   ],
-  founder: {
-    "@type": "Person",
-    name: "Brij Singla",
-    jobTitle: "Senior Full-Stack Developer",
-    knowsAbout: ["React", "Next.js", "Angular", "TypeScript", "Node.js", "Web Performance"],
-  },
-  serviceType: [
-    "Web Application Development",
-    "E-Commerce Development",
-    "Performance Optimization",
-    "UI/UX Development",
-    "API Development",
-    "Technical Consulting",
-  ],
-  areaServed: "Worldwide",
-  priceRange: "$$",
 };
 
 const noFlashScript = `
@@ -106,16 +164,24 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {/* QW-09: single viewport meta (was duplicated into raw HTML) */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        {/* QW-01: Inline JSON-LD in a plain HTML script tag so it reaches raw HTML.
+            Next.js Script with strategy=beforeInteractive pushed the payload into
+            __next_s and left the raw HTML with no parseable schema block — Rich
+            Results Test could not detect any structured data. */}
+        <script type="application/ld+json">
+          {JSON.stringify(jsonLd)}
+        </script>
       </head>
       <body className="min-h-screen antialiased">
         <Script id="no-flash-theme" strategy="beforeInteractive">
           {noFlashScript}
-        </Script>
-        <Script id="jsonld-brij" type="application/ld+json" strategy="beforeInteractive">
-          {JSON.stringify(jsonLd)}
         </Script>
         <ThemeProvider>
           <a

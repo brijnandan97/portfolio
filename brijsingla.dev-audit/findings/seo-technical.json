@@ -1,0 +1,250 @@
+{
+  "audit": {
+    "url": "https://brijsingla.dev",
+    "date": "2026-12-24",
+    "stack": "Next.js App Router, Vercel, TypeScript, Tailwind v4",
+    "score": 68,
+    "max_score": 100
+  },
+  "category_scores": {
+    "crawlability": { "score": 80, "status": "partial" },
+    "indexability": { "score": 60, "status": "partial" },
+    "security": { "score": 65, "status": "partial" },
+    "url_structure": { "score": 90, "status": "pass" },
+    "mobile": { "score": 85, "status": "pass" },
+    "core_web_vitals_potential": { "score": 55, "status": "partial" },
+    "structured_data": { "score": 40, "status": "fail" },
+    "javascript_rendering": { "score": 70, "status": "partial" },
+    "indexnow": { "score": 0, "status": "fail" }
+  },
+  "findings": [
+    {
+      "id": "jsonld-not-rendered-as-static-script",
+      "priority": "Critical",
+      "category": "Structured Data",
+      "title": "JSON-LD not rendered as a static <script type=\"application/ld+json\"> tag",
+      "description": "The ProfessionalService schema is injected via Next.js Script component (self.__next_s.push), not as a proper static script tag. The raw SSR HTML contains zero <script type=\"application/ld+json\"> blocks. Rich result validators and Googlebot without JS execution cannot parse the schema.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Move schema to a native dangerouslySetInnerHTML <script type=\"application/ld+json\"> tag inside app/layout.tsx <head>, removing the next/script wrapper.",
+      "effort": "low"
+    },
+    {
+      "id": "blog-orphaned-no-internal-links",
+      "priority": "Critical",
+      "category": "Crawlability",
+      "title": "Blog and /free-guide have zero internal links from any crawled page",
+      "description": "7 URLs (/blog, 5 blog posts, /free-guide) exist only in the sitemap with no inbound internal links. The main navigation does not include Blog or Free Guide. Googlebot will not regularly re-crawl these pages via link-following.",
+      "affected_urls": [
+        "https://brijsingla.dev/blog",
+        "https://brijsingla.dev/free-guide",
+        "https://brijsingla.dev/blog/choosing-right-tech-stack-startup",
+        "https://brijsingla.dev/blog/hire-freelance-developer-vs-agency",
+        "https://brijsingla.dev/blog/react-performance-optimization-tips",
+        "https://brijsingla.dev/blog/web-app-performance-checklist",
+        "https://brijsingla.dev/blog/why-nextjs-best-framework-2024"
+      ],
+      "recommendation": "Add /blog to main navigation. Add a 'Latest Posts' section on homepage linking to 2-3 recent blog posts.",
+      "effort": "low"
+    },
+    {
+      "id": "duplicate-viewport-meta",
+      "priority": "High",
+      "category": "Mobile",
+      "title": "Two <meta name=\"viewport\"> tags in SSR HTML",
+      "description": "Raw HTML contains two viewport declarations: position 82 (layout.tsx with viewport-fit=cover) and position 171 (React Flight metadata payload with basic viewport). This is a Next.js App Router metadata quirk from setting viewport in both layout and page files.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Set viewport only once in app/layout.tsx via export const viewport: Viewport. Remove from any page-level metadata exports.",
+      "effort": "low"
+    },
+    {
+      "id": "thin-content-pages",
+      "priority": "High",
+      "category": "Indexability",
+      "title": "3 pages below 300 words",
+      "description": "/contact (186 words), /experience (247 words), /projects (285 words) are flagged as thin content.",
+      "affected_urls": [
+        "https://brijsingla.dev/contact",
+        "https://brijsingla.dev/experience",
+        "https://brijsingla.dev/projects"
+      ],
+      "recommendation": "Expand /experience job entries with outcome sentences. Add project descriptions to /projects cards. Add FAQ block to /contact.",
+      "effort": "medium"
+    },
+    {
+      "id": "first-image-lazy-no-fetchpriority",
+      "priority": "High",
+      "category": "Core Web Vitals",
+      "title": "No above-fold image has fetchpriority=high or loading=eager",
+      "description": "All 5 images on homepage have loading=lazy and no fetchpriority attribute. If any is the LCP element, it will be delayed. The images are small favicons (23x23) but no hero/above-fold image with priority loading was found.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Ensure the visual LCP element is an <img> with fetchpriority=high (use Next.js <Image priority> prop). Never lazy-load above-fold images.",
+      "effort": "low"
+    },
+    {
+      "id": "google-fonts-external",
+      "priority": "High",
+      "category": "Core Web Vitals",
+      "title": "Google Fonts loaded from external CDN instead of self-hosted via next/font",
+      "description": "HTML contains preconnect hints to fonts.googleapis.com and fonts.gstatic.com, indicating runtime font fetching. This adds a DNS lookup + download round-trip that delays FCP and LCP.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Replace external font CSS with next/font/google which self-hosts fonts on Vercel CDN at build time.",
+      "effort": "low"
+    },
+    {
+      "id": "title-too-short",
+      "priority": "High",
+      "category": "Indexability",
+      "title": "Homepage title is 31 characters — below the 50-60 char optimal range",
+      "description": "Current: 'Building websites · Brij Singla' (31 chars). Google may auto-rewrite short titles with less relevant text.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Expand to 50-60 chars. Suggested: 'Full-Stack Developer Dubai | React, Next.js — Brij Singla' (58 chars).",
+      "effort": "low"
+    },
+    {
+      "id": "missing-security-headers",
+      "priority": "Medium",
+      "category": "Security",
+      "title": "4 security headers missing: CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy",
+      "description": "transport_check.py found: csp-missing, nosniff-missing, clickjacking-protection-missing, referrer-policy-missing, hsts-weak (no includeSubDomains).",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Add security headers via next.config.ts headers() function. See fix in seo-technical.md.",
+      "effort": "low"
+    },
+    {
+      "id": "schema-missing-person-type",
+      "priority": "Medium",
+      "category": "Structured Data",
+      "title": "No Person schema — Knowledge Panel eligibility reduced",
+      "description": "Only ProfessionalService schema is present. A Person schema for Brij Singla with jobTitle, image, and sameAs links improves Knowledge Panel chances.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Add a Person @type block alongside the ProfessionalService block in the homepage JSON-LD.",
+      "effort": "low"
+    },
+    {
+      "id": "schema-phone-country-mismatch",
+      "priority": "Medium",
+      "category": "Structured Data",
+      "title": "ProfessionalService telephone is an India number (+91) but address is Dubai (AE)",
+      "description": "Mismatched telephone country code vs. address country weakens local SEO signals for Dubai searches.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Use a UAE number if available, or add a geo property with Dubai coordinates.",
+      "effort": "low"
+    },
+    {
+      "id": "meta-keywords-outdated",
+      "priority": "Medium",
+      "category": "Indexability",
+      "title": "meta keywords tag present and contains geo mismatch (India vs Dubai)",
+      "description": "No search engine uses meta keywords for ranking. The tag contains 'React developer India' which conflicts with the Dubai positioning.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Remove the meta keywords tag entirely.",
+      "effort": "low"
+    },
+    {
+      "id": "indexnow-not-implemented",
+      "priority": "Low",
+      "category": "IndexNow",
+      "title": "IndexNow protocol not implemented",
+      "description": "No IndexNow key file found at brijsingla.dev/<key>.txt. No IndexNow submission on deploy. Bing and Yandex will rely solely on crawl discovery.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Generate a key at bing.com/indexnow, place key file in /public/, POST to api.indexnow.org on each Vercel deploy via GitHub Actions.",
+      "effort": "low"
+    },
+    {
+      "id": "sitemap-lastmod-frozen",
+      "priority": "Low",
+      "category": "Crawlability",
+      "title": "Blog post lastmod dates in sitemap are frozen at 2024 dates",
+      "description": "5 blog posts have hardcoded lastmod dates from 2024. These will not update when content changes.",
+      "affected_urls": ["https://brijsingla.dev/sitemap.xml"],
+      "recommendation": "Generate sitemap dynamically in app/sitemap.ts using post updatedAt frontmatter.",
+      "effort": "low"
+    },
+    {
+      "id": "social-links-no-anchor-text",
+      "priority": "Low",
+      "category": "Indexability",
+      "title": "Social icon links have no anchor text or aria-label",
+      "description": "GitHub, LinkedIn, Instagram links use SVG icons only with aria-hidden=true and no visible or screen-reader text.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Add aria-label attributes and sr-only spans to all social link anchors.",
+      "effort": "low"
+    },
+    {
+      "id": "hsts-missing-includesubdomains",
+      "priority": "Low",
+      "category": "Security",
+      "title": "HSTS header missing includeSubDomains and preload directives",
+      "description": "Current HSTS: max-age=63072000. Missing includeSubDomains and preload. Cannot be submitted to HSTS preload list.",
+      "affected_urls": ["https://brijsingla.dev/"],
+      "recommendation": "Update HSTS to: max-age=63072000; includeSubDomains; preload. Covered in M-2 security headers fix.",
+      "effort": "low"
+    }
+  ],
+  "passes": [
+    { "id": "https-enforced", "category": "Security", "detail": "HTTP to HTTPS 308 redirect, 1 hop, permanent." },
+    { "id": "tls-valid", "category": "Security", "detail": "TLSv1.3, Let's Encrypt wildcard cert, 82 days to expiry, covers brijsingla.dev and *.brijsingla.dev." },
+    { "id": "www-redirect", "category": "URL Structure", "detail": "www.brijsingla.dev redirects to brijsingla.dev." },
+    { "id": "robots-txt-valid", "category": "Crawlability", "detail": "robots.txt returns 200, sitemap declared, /api/ disallowed." },
+    { "id": "sitemap-valid", "category": "Crawlability", "detail": "sitemap.xml valid XML, 13 URLs, accessible at declared URL." },
+    { "id": "no-crawl-errors", "category": "Crawlability", "detail": "0 broken internal links, 0 HTTP errors across 6 crawled pages." },
+    { "id": "unique-titles", "category": "Indexability", "detail": "All 6 pages have unique titles." },
+    { "id": "unique-descriptions", "category": "Indexability", "detail": "All 6 pages have unique meta descriptions." },
+    { "id": "single-h1", "category": "Indexability", "detail": "All 6 pages have exactly one H1." },
+    { "id": "self-canonicals", "category": "Indexability", "detail": "All 6 pages have self-referencing canonical tags." },
+    { "id": "no-noindex", "category": "Indexability", "detail": "No noindex directive found on any page." },
+    { "id": "open-graph-complete", "category": "Indexability", "detail": "og:title, og:description, og:image (1200x630), og:url, og:type all present." },
+    { "id": "twitter-card", "category": "Indexability", "detail": "twitter:card=summary_large_image present." },
+    { "id": "lang-attribute", "category": "Mobile", "detail": "html lang=en present." },
+    { "id": "viewport-present", "category": "Mobile", "detail": "Viewport meta present (with duplicate issue noted separately)." },
+    { "id": "ssr-confirmed", "category": "JavaScript Rendering", "detail": "React Flight payload confirms full SSR. Content visible in raw HTML without JS execution." },
+    { "id": "no-redirect-chains", "category": "URL Structure", "detail": "Zero redirect chains across all crawled pages." },
+    { "id": "external-links-safe", "category": "Security", "detail": "All external links use rel=noopener noreferrer." },
+    { "id": "canonical-consistent", "category": "URL Structure", "detail": "Canonical, sitemap, and OG URL all use same no-trailing-slash format." }
+  ],
+  "transport_check": {
+    "tls_verified": true,
+    "protocol": "TLSv1.3",
+    "cert_days_until_expiry": 82,
+    "http_to_https_redirect": true,
+    "redirect_hops": 1,
+    "redirect_permanent": true,
+    "www_redirects_to_apex": true,
+    "hsts_present": true,
+    "hsts_max_age": 63072000,
+    "hsts_include_subdomains": false,
+    "hsts_preload": false,
+    "csp_present": false,
+    "x_content_type_options": false,
+    "x_frame_options": false,
+    "referrer_policy": false,
+    "permissions_policy": false
+  },
+  "page_checks_summary": {
+    "checks_run": 47,
+    "critical": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 0,
+    "issues": [
+      "duplicate-meta-tags (viewport x2)",
+      "first-image-lazy-loaded"
+    ]
+  },
+  "sitemap_discovery": {
+    "sitemaps_found": 1,
+    "sitemap_url": "https://brijsingla.dev/sitemap.xml",
+    "sitemap_valid": true,
+    "declared_in_robots": true,
+    "total_urls": 13
+  },
+  "crawl_summary": {
+    "pages_crawled": 6,
+    "orphaned_pages": 7,
+    "thin_pages": 3,
+    "broken_links": 0,
+    "redirect_chains": 0,
+    "duplicate_titles": 0,
+    "duplicate_descriptions": 0
+  }
+}

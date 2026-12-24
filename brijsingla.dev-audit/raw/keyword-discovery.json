@@ -1,0 +1,949 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC or DataForSEO for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "brij singla",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 45.0,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about",
+        "https://brijsingla.dev/contact",
+        "https://brijsingla.dev/experience",
+        "https://brijsingla.dev/projects",
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "keyword": "building websites",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 1,
+      "relevance_score": 5.62,
+      "cluster": "websites",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "based in dubai",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "dubai",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "developer with years",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "years",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "full stack developer",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "stack",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "senior full stack",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "stack",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "years across react",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 5.17,
+      "cluster": "years",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "across react",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "across",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "full stack",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "stack",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "senior full",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "senior",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "stack developer",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "stack",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "years across",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 4.5,
+      "cluster": "years",
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "keyword": "brij singla featured",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "brij singla start",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "building websites brij",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "contact brij singla",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "experience brij singla",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "projects brij singla",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "services brij singla",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "keyword": "singla featured work",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "singla start project",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "websites brij singla",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 4.31,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "contact brij",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "experience brij",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "featured work",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "work",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "projects brij",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "services brij",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "keyword": "singla featured",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "singla start",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "singla",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "start project",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "start",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "websites brij",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.75,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "let build something",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.59,
+      "cluster": "build",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "build something",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "build",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "eight years",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "years",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "four companies",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "four",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "let build",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "build",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "real code",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "real",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "selected work",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "work",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "unreal products",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 3.12,
+      "cluster": "unreal",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "across majid al",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "across",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "al futtaim carrefour",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "carrefour",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "angular and node",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "node",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "brief and ll",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "ll",
+      "urls": [
+        "https://brijsingla.dev/contact"
+      ]
+    },
+    {
+      "keyword": "brij senior full",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "brij",
+      "urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "keyword": "career timeline across",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "across",
+      "urls": [
+        "https://brijsingla.dev/experience"
+      ]
+    },
+    {
+      "keyword": "carrefour seller portal",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "carrefour",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "demos where available",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "demos",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "development and technical",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "technical",
+      "urls": [
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "keyword": "featured projects including",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "projects",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    },
+    {
+      "keyword": "including core network",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 1,
+      "doc_frequency": 1,
+      "relevance_score": 2.16,
+      "cluster": "network",
+      "urls": [
+        "https://brijsingla.dev/projects"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does brij singla work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about",
+        "https://brijsingla.dev/contact",
+        "https://brijsingla.dev/experience",
+        "https://brijsingla.dev/projects",
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "question": "What is brij singla?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about",
+        "https://brijsingla.dev/contact",
+        "https://brijsingla.dev/experience",
+        "https://brijsingla.dev/projects",
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "question": "How does across react work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "How does based in dubai work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "How does developer with years work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "How does full stack developer work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "How does senior full stack work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "How does years across react work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "What is across react?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "What is based in dubai?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "What is developer with years?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "What is full stack developer?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "What is senior full stack?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "What is years across react?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about"
+      ]
+    },
+    {
+      "question": "How does building websites work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/"
+      ]
+    },
+    {
+      "question": "What I can build for you?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/services"
+      ]
+    },
+    {
+      "question": "What is building websites?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "https://brijsingla.dev/"
+      ]
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "brij singla",
+      "page_count": 6,
+      "urls": [
+        "https://brijsingla.dev/",
+        "https://brijsingla.dev/about",
+        "https://brijsingla.dev/contact",
+        "https://brijsingla.dev/experience",
+        "https://brijsingla.dev/projects",
+        "https://brijsingla.dev/services"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    }
+  ]
+}

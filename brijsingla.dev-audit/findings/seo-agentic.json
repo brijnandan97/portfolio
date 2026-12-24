@@ -1,0 +1,84 @@
+{
+  "category": "AI Search Readiness",
+  "audited_url": "https://brijsingla.dev",
+  "checked_at": "2026-12-24T13:54:01+00:00",
+  "scores": {
+    "lighthouse_agentic_browsing": {
+      "fraction": null,
+      "error": "PSI HTTP 429 — daily quota exhausted",
+      "mobile": null,
+      "desktop": null
+    },
+    "agent_ux_heuristic": {
+      "score": 100,
+      "out_of": 100,
+      "status": "complete"
+    }
+  },
+  "findings": [
+    {
+      "id": "llms-txt-missing",
+      "title": "No llms.txt published",
+      "severity": "P1",
+      "description": "GET /llms.txt returns HTTP 404. For a developer consultancy whose goal is AI-assistant discovery, llms.txt is the highest-value single file to add. Its absence causes Lighthouse to drop the audit from the agentic browsing fraction rather than counting a fail, so adding it increases the counted passes.",
+      "recommendation": "Publish /llms.txt with an H1 site name, a '>' summary paragraph, and Markdown links to About, Projects, Blog and Contact. See the proposal in seo-agentic.md.",
+      "standard": "llmstxt.org community spec (not a ratified standard)"
+    },
+    {
+      "id": "content-signal-missing",
+      "title": "No Content-Signal declaration in robots.txt",
+      "severity": "P1",
+      "description": "The single * group in robots.txt contains no Content-Signal line. All AI agents are allowed at root but no training/search preference is stated.",
+      "recommendation": "Optional: add 'Content-Signal: search=yes, ai-input=yes, ai-train=no' to the * group if you want to state a preference. Google says it does not act on this header (checked 2026-09-23).",
+      "standard": "Cloudflare Content Signals Policy (CC0) + IETF draft — not enforced by search engines"
+    },
+    {
+      "id": "markdown-delivery-missing",
+      "title": "No Markdown version of pages",
+      "severity": "P1",
+      "description": "/index.md returns 404; Accept: text/markdown negotiation returns text/html with no Vary: Accept header. No confirmed consumer agent requests Markdown yet (checked 2026-09-23).",
+      "recommendation": "Optional. Expose /index.md or handle Accept: text/markdown with Vary: Accept. Low effort if the site uses a static generator that can emit .md files.",
+      "standard": "HTTP content negotiation RFC 9110 + community practice"
+    },
+    {
+      "id": "robots-ai-groups",
+      "title": "No named robots.txt groups for AI agents",
+      "severity": "P0",
+      "description": "All AI crawlers fall through to the * group. Policy is currently permissive (all allowed). This is informational — no named groups needed unless policy differs by purpose.",
+      "recommendation": "Add named groups (e.g. User-agent: GPTBot) only if training, search and user-triggered access should be treated differently.",
+      "standard": "RFC 9309"
+    },
+    {
+      "id": "server-rendered",
+      "title": "Primary content server-rendered",
+      "severity": "pass",
+      "description": "598 words present in HTML without JavaScript execution. No JS-shell marker detected.",
+      "recommendation": null,
+      "standard": "Practice (all fetchers)"
+    },
+    {
+      "id": "agent-ux-score",
+      "title": "Accessibility tree quality for agents",
+      "severity": "pass",
+      "description": "Score 100/100 (complete). 651 accessibility-tree nodes, 43 interactive (42 real anchors, 3 real buttons, 0 div-onclick widgets, 0 unnamed interactive nodes). 13 semantic landmarks.",
+      "recommendation": null,
+      "standard": "ARIA + HTML semantics"
+    },
+    {
+      "id": "webmcp-tools",
+      "title": "No WebMCP tools registered",
+      "severity": "P2",
+      "description": "0 registerTool call sites found. Site has 0 HTML forms so no surface to annotate today.",
+      "recommendation": "Optional. If a contact or enquiry form is added, register an imperative WebMCP tool. Standard is a W3C Community Group draft — WebKit opposes, Mozilla neutral (checked 2026-09-23).",
+      "standard": "W3C Community Group draft — not a standard"
+    },
+    {
+      "id": "ard-catalog-missing",
+      "title": "No ARD manifest",
+      "severity": "P3",
+      "description": "/.well-known/ard.json returns 404. Lighthouse 13.8.0 treats absence as not-applicable (checked 2026-12-12).",
+      "recommendation": "Only publish if an MCP server or A2A agent is operated.",
+      "standard": "ARD 0.91 — not a ratified standard"
+    }
+  ]
+}

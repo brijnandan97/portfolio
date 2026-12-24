@@ -1,0 +1,142 @@
+{
+  "meta": {
+    "url": "https://brijsingla.dev",
+    "analysis_date": "2026-12-24",
+    "sxo_gap_score": 30
+  },
+  "page_signals": {
+    "title": "Building websites · Brij Singla",
+    "h1": "Real code. Unreal products.",
+    "meta_description": "Building websites that ship. I'm Brij — a senior full-stack developer with 8+ years across React, Next.js, Angular and Node.js. Based in Dubai, UAE.",
+    "word_count": 491,
+    "schema_detected": false,
+    "images_with_alt": 0,
+    "images_total": 5,
+    "cta_above_fold": false
+  },
+  "page_type": {
+    "classified_as": "portfolio_shell",
+    "taxonomy_closest": "landing_page",
+    "missing_landing_page_signals": ["prominent CTA above fold", "pricing/engagement model", "process section", "schema", "testimonials"]
+  },
+  "serp_intent": {
+    "full_stack_developer_dubai": {
+      "dominant_type": "service_page_profile",
+      "confidence_pct": 80,
+      "mismatch": true,
+      "severity": "HIGH",
+      "question_signals": ["How do I hire a full stack developer in UAE?", "What stack do Dubai startups use?"],
+      "question_source": "question_mining_fallback"
+    },
+    "hire_react_developer": {
+      "dominant_type": "service_page_marketplace",
+      "confidence_pct": 85,
+      "mismatch": true,
+      "severity": "HIGH",
+      "question_signals": ["What is the typical rate for a freelance React developer?", "React developer freelance vs agency — what's better?"],
+      "question_source": "question_mining_fallback"
+    },
+    "nextjs_freelance_consultant": {
+      "dominant_type": "individual_consultant_service_page",
+      "confidence_pct": 75,
+      "mismatch": true,
+      "severity": "HIGH",
+      "opportunity": "Individual consultant sites rank — closest match to brijsingla.dev pattern with restructuring",
+      "question_signals": ["How to find a Next.js freelancer?", "What does a Next.js consultant charge?"],
+      "question_source": "question_mining_fallback"
+    },
+    "web_development_consultancy_dubai": {
+      "dominant_type": "agency_service_page",
+      "confidence_pct": 90,
+      "mismatch": true,
+      "severity": "CRITICAL",
+      "question_signals": ["Best web development companies in Dubai", "How much does web development cost in Dubai?"],
+      "question_source": "question_mining_fallback"
+    }
+  },
+  "gap_scores": {
+    "page_type": {"max": 15, "score": 5},
+    "content_depth": {"max": 15, "score": 4},
+    "ux_signals": {"max": 15, "score": 6},
+    "schema": {"max": 15, "score": 0},
+    "media": {"max": 15, "score": 3},
+    "authority": {"max": 15, "score": 7},
+    "freshness": {"max": 10, "score": 5},
+    "total": {"max": 100, "score": 30}
+  },
+  "persona_scores": [
+    {
+      "persona": "small_business_owner_dubai",
+      "total": 36,
+      "relevance": 12,
+      "clarity": 8,
+      "trust": 10,
+      "action": 6,
+      "top_fix": "Add WhatsApp CTA, Dubai hero signal, SME case study, rough pricing tier"
+    },
+    {
+      "persona": "founder_hiring",
+      "total": 49,
+      "relevance": 14,
+      "clarity": 12,
+      "trust": 15,
+      "action": 8,
+      "top_fix": "Add tech stack in hero headline, Start a project CTA above fold, outcome metrics per case study"
+    },
+    {
+      "persona": "enterprise_cto",
+      "total": 56,
+      "relevance": 16,
+      "clarity": 14,
+      "trust": 16,
+      "action": 10,
+      "top_fix": "Add engagement model section, Schedule a call CTA, anonymised case study with metrics"
+    }
+  ],
+  "user_stories": [
+    {
+      "id": "US-1",
+      "stage": "awareness",
+      "story": "As a Dubai founder, I want to quickly understand what Brij specialises in and see proof of past work.",
+      "serp_signal": "PAA: developer fit for project type — absent from page"
+    },
+    {
+      "id": "US-2",
+      "stage": "consideration",
+      "story": "As an enterprise CTO, I want to see a clear engagement model with rough pricing.",
+      "serp_signal": "Toptal/Arc profiles display rate transparency; brijsingla.dev shows none"
+    },
+    {
+      "id": "US-3",
+      "stage": "consideration",
+      "story": "As a small business owner in Dubai, I want to know the process.",
+      "serp_signal": "PAA: 'How does the process work?' — no process section on page"
+    },
+    {
+      "id": "US-4",
+      "stage": "decision",
+      "story": "As a founder hiring urgently, I want a prominent contact CTA above the fold.",
+      "serp_signal": "Every top-10 result has CTA above fold; brijsingla.dev does not"
+    },
+    {
+      "id": "US-5",
+      "stage": "decision",
+      "story": "As an enterprise CTO, I want client logos, tech stacks, and measurable outcomes.",
+      "serp_signal": "Agency pages feature client logos + case study metrics; page has logos but no metrics"
+    }
+  ],
+  "priority_fixes": [
+    {"rank": 1, "action": "Add Person + ProfessionalService schema with areaServed Dubai", "effort": "low", "impact": "high"},
+    {"rank": 2, "action": "Restructure homepage as Service Page with process, engagement model, CTA above fold", "effort": "medium", "impact": "critical"},
+    {"rank": 3, "action": "Expand content to 900-1200 words with per-service descriptions", "effort": "medium", "impact": "high"},
+    {"rank": 4, "action": "Add Dubai location signal in H1/sub-headline + LocalBusiness schema", "effort": "low", "impact": "high"},
+    {"rank": 5, "action": "Convert client logos into 2-3 case studies with outcome metrics", "effort": "medium", "impact": "high"},
+    {"rank": 6, "action": "Add calendar booking widget and WhatsApp contact link above fold", "effort": "low", "impact": "medium"}
+  ],
+  "limitations": [
+    "Live PAA boxes not directly observable — question-mining fallback used",
+    "No Lighthouse/CWV data in this pass",
+    "Schema absence from parse_html.py — dynamic injection post-render not ruled out",
+    "No pricing page exists per DOM signals; assumed absent for persona scoring"
+  ]
+}

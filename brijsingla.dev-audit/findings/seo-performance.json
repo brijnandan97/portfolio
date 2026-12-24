@@ -1,0 +1,141 @@
+{
+  "audit_date": "2026-12-24",
+  "method": "static_source_analysis",
+  "tool_limitations": {
+    "psi": "rate_limit_no_api_key",
+    "lighthouse_local": "node_version_too_old_found_v16_requires_v22_19"
+  },
+  "pages": {
+    "/": {
+      "url": "https://brijsingla.dev",
+      "performance_score": null,
+      "cwv": {
+        "lcp": { "value_ms": null, "status": "estimated_at_risk", "threshold_good_ms": 2500, "notes": "H1 hidden behind Framer Motion + JS hydration + render-blocking Google Fonts import" },
+        "inp": { "value_ms": null, "status": "estimated_medium_risk", "threshold_good_ms": 200, "notes": "High JS parse cost from dual animation libraries; RAF-based interactions are acceptable" },
+        "cls": { "value": null, "status": "estimated_low_risk", "threshold_good": 0.1, "notes": "Font swap + animation initial states may cause minor shifts; fill-based images are safe" }
+      },
+      "lab_metrics": {
+        "fcp_ms": null,
+        "tbt_ms": null,
+        "tbt_flag": "ELEVATED_RISK",
+        "si_ms": null
+      },
+      "bundle": {
+        "js_uncompressed_kb": 968,
+        "css_uncompressed_kb": 49,
+        "largest_chunk_kb": 221,
+        "chunk_count": 21,
+        "note": "dev_build_production_will_be_smaller"
+      }
+    },
+    "/projects": {
+      "url": "https://brijsingla.dev/projects",
+      "performance_score": null,
+      "cwv": {
+        "lcp": { "value_ms": null, "status": "estimated_medium_risk", "notes": "PageHeader text is LCP candidate; no image above fold" },
+        "inp": { "value_ms": null, "status": "estimated_medium_high_risk", "notes": "Category filter triggers staggered Framer Motion re-entrance on all cards — main thread spike" },
+        "cls": { "value": null, "status": "estimated_low_risk", "notes": "Card grid uses fixed layout; no images without dimensions" }
+      },
+      "lab_metrics": {
+        "fcp_ms": null,
+        "tbt_ms": null,
+        "tbt_flag": "ELEVATED_RISK"
+      }
+    },
+    "/contact": {
+      "url": "https://brijsingla.dev/contact",
+      "performance_score": null,
+      "cwv": {
+        "lcp": { "value_ms": null, "status": "estimated_low_risk", "notes": "Lightest page; PageHeader text renders quickly" },
+        "inp": { "value_ms": null, "status": "estimated_low_risk", "notes": "Contact form has minimal interaction complexity" },
+        "cls": { "value": null, "status": "estimated_low_risk" }
+      },
+      "lab_metrics": {
+        "fcp_ms": null,
+        "tbt_ms": null,
+        "tbt_flag": "LOW_RISK"
+      }
+    }
+  },
+  "issues": [
+    {
+      "id": 1,
+      "title": "Google Fonts loaded via CSS @import — render-blocking",
+      "metric": "LCP",
+      "severity": "HIGH",
+      "file": "src/app/globals.css",
+      "fix": "Replace with next/font/google"
+    },
+    {
+      "id": 2,
+      "title": "Three font families without font-display swap enforcement",
+      "metric": "LCP_CLS",
+      "severity": "HIGH",
+      "file": "src/app/globals.css",
+      "fix": "Use next/font/google which applies display=swap automatically"
+    },
+    {
+      "id": 3,
+      "title": "Hero H1 hidden at opacity:0 until JS hydration",
+      "metric": "LCP",
+      "severity": "HIGH",
+      "file": "src/components/Hero.tsx",
+      "fix": "Render H1 visible immediately; animate supporting elements only"
+    },
+    {
+      "id": 4,
+      "title": "JSON-LD script uses beforeInteractive unnecessarily",
+      "metric": "LCP_TBT",
+      "severity": "MEDIUM",
+      "file": "src/app/layout.tsx",
+      "fix": "Change to strategy='afterInteractive'"
+    },
+    {
+      "id": 5,
+      "title": "Both Framer Motion v12 and GSAP v3 loaded on all pages",
+      "metric": "TBT_INP",
+      "severity": "MEDIUM",
+      "files": ["package.json"],
+      "fix": "Audit GSAP usage and consolidate to one animation library"
+    },
+    {
+      "id": 6,
+      "title": "profile.png is 2.4 MB uncompressed PNG at 1086x1448",
+      "metric": "LCP",
+      "severity": "MEDIUM",
+      "file": "public/profile.png",
+      "fix": "Convert to WebP/AVIF, resize to max 600px wide, use next/image"
+    },
+    {
+      "id": 7,
+      "title": "No preload for critical fonts",
+      "metric": "LCP",
+      "severity": "MEDIUM",
+      "file": "src/app/layout.tsx",
+      "fix": "next/font handles preloading automatically; resolves when issue #1 is fixed"
+    },
+    {
+      "id": 8,
+      "title": "Three icon libraries loaded simultaneously",
+      "metric": "TBT",
+      "severity": "LOW_MEDIUM",
+      "packages": ["@react-icons/all-files", "lucide-react", "react-icons"],
+      "fix": "Consolidate to one icon library (prefer lucide-react for tree-shaking)"
+    }
+  ],
+  "recommendations_priority": [
+    { "rank": 1, "action": "Migrate to next/font/google for all three font families", "expected_lcp_saving_ms": "300-800" },
+    { "rank": 2, "action": "Remove opacity:0 initial state from hero H1", "expected_lcp_saving_ms": "100-400" },
+    { "rank": 3, "action": "Change JSON-LD script strategy to afterInteractive", "expected_tbt_saving_ms": "50-100" },
+    { "rank": 4, "action": "Remove GSAP or Framer Motion — not both", "expected_tbt_saving_ms": "100-300" },
+    { "rank": 5, "action": "Convert profile.png to WebP and resize", "expected_lcp_saving_ms": "200-600_on_about_page" },
+    { "rank": 6, "action": "Configure Google API key for live CrUX field data", "expected_lcp_saving_ms": null },
+    { "rank": 7, "action": "Upgrade Node.js to 22.19+ for local Lighthouse lab runs", "expected_lcp_saving_ms": null }
+  ],
+  "meta": {
+    "lighthouse_version": null,
+    "data_source": "static_source_analysis",
+    "crux_available": false,
+    "note": "Re-run after adding Google API key and upgrading Node.js for authoritative CWV scores"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "audit": "Schema / Structured Data",
+  "site": "https://brijsingla.dev",
+  "date": "2026-12-24",
+  "existing_schema": [
+    {
+      "page": "https://brijsingla.dev",
+      "type": "ProfessionalService",
+      "format": "JSON-LD (Next.js __next_s push)",
+      "valid": true,
+      "issues": [
+        "Missing recommended property: image",
+        "Missing recommended property: openingHours",
+        "Missing recommended property: geo",
+        "Block injected client-side — verify with Rich Results Test"
+      ]
+    }
+  ],
+  "missing_opportunities": [
+    {
+      "priority": "High",
+      "type": "Person",
+      "pages": ["https://brijsingla.dev", "https://brijsingla.dev/about"],
+      "reason": "Named-entity disambiguation for Brij Singla; AI/GEO authorship signal",
+      "fix_file": "fixes/01-homepage-schema.jsonld"
+    },
+    {
+      "priority": "High",
+      "type": "WebSite",
+      "pages": ["https://brijsingla.dev"],
+      "reason": "Sitelinks Searchbox eligibility; site name in SERP",
+      "fix_file": "fixes/01-homepage-schema.jsonld"
+    },
+    {
+      "priority": "Medium",
+      "type": "BreadcrumbList",
+      "pages": [
+        "https://brijsingla.dev/about",
+        "https://brijsingla.dev/services",
+        "https://brijsingla.dev/blog"
+      ],
+      "reason": "Breadcrumb rich result in SERP URL line",
+      "fix_files": [
+        "fixes/02-breadcrumb-about.jsonld",
+        "fixes/02-breadcrumb-services.jsonld",
+        "fixes/02-breadcrumb-blog.jsonld"
+      ]
+    },
+    {
+      "priority": "Medium",
+      "type": "Article",
+      "pages": [
+        "https://brijsingla.dev/blog/why-nextjs-best-framework-2024",
+        "https://brijsingla.dev/blog/react-performance-optimization-tips",
+        "https://brijsingla.dev/blog/hire-freelance-developer-vs-agency",
+        "https://brijsingla.dev/blog/web-app-performance-checklist",
+        "https://brijsingla.dev/blog/choosing-right-tech-stack-startup"
+      ],
+      "reason": "Article rich result; date and author displayed in SERP snippet",
+      "fix_files": [
+        "fixes/03-article-nextjs.jsonld",
+        "fixes/03-article-react-perf.jsonld",
+        "fixes/03-article-freelance.jsonld",
+        "fixes/03-article-perf-checklist.jsonld",
+        "fixes/03-article-tech-stack.jsonld"
+      ]
+    }
+  ],
+  "not_recommended": [
+    {
+      "type": "FAQPage",
+      "reason": "Google retired FAQ rich results on 2026-05-07. No SERP benefit."
+    },
+    {
+      "type": "HowTo",
+      "reason": "Rich results retired September 2023."
+    },
+    {
+      "type": "AggregateRating",
+      "reason": "UAE jurisdiction: requires client legal review before adding. Not legal advice."
+    }
+  ],
+  "unconfirmed_facts": [
+    "Blog post author names (assumed Brij Singla for all 5 posts)",
+    "openingHours for ProfessionalService",
+    "geo coordinates for Dubai address",
+    "Preferred public headshot URL for Person/Organization image",
+    "Exact datePublished for blog posts (sitemap lastmod used as proxy)"
+  ],
+  "fix_files": [
+    "fixes/01-homepage-schema.jsonld",
+    "fixes/02-breadcrumb-about.jsonld",
+    "fixes/02-breadcrumb-services.jsonld",
+    "fixes/02-breadcrumb-blog.jsonld",
+    "fixes/03-article-nextjs.jsonld",
+    "fixes/03-article-react-perf.jsonld",
+    "fixes/03-article-freelance.jsonld",
+    "fixes/03-article-perf-checklist.jsonld",
+    "fixes/03-article-tech-stack.jsonld"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://brijsingla.dev/#business",
+      "name": "Brij Singla · Web Development Consultancy",
+      "description": "Web application development, performance optimization, UI/UX and technical consulting for founders and small teams.",
+      "url": "https://brijsingla.dev",
+      "telephone": "+91-7018289620",
+      "email": "brijnandan9711@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Dubai",
+        "addressCountry": "AE"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/brij-singla-9b567016a/",
+        "https://www.instagram.com/brij_singla/",
+        "https://github.com/brijnandan97"
+      ],
+      "founder": {
+        "@id": "https://brijsingla.dev/#person"
+      },
+      "serviceType": [
+        "Web Application Development",
+        "E-Commerce Development",
+        "Performance Optimization",
+        "UI/UX Development",
+        "API Development",
+        "Technical Consulting"
+      ],
+      "areaServed": "Worldwide",
+      "priceRange": "$$"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://brijsingla.dev/#person",
+      "name": "Brij Singla",
+      "url": "https://brijsingla.dev/about",
+      "jobTitle": "Senior Full-Stack Developer",
+      "worksFor": {
+        "@id": "https://brijsingla.dev/#business"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/brij-singla-9b567016a/",
+        "https://github.com/brijnandan97",
+        "https://www.instagram.com/brij_singla/"
+      ],
+      "knowsAbout": [
+        "React",
+        "Next.js",
+        "Angular",
+        "TypeScript",
+        "Node.js",
+        "Web Performance"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brijsingla.dev/#website",
+      "name": "Brij Singla",
+      "url": "https://brijsingla.dev",
+      "publisher": {
+        "@id": "https://brijsingla.dev/#person"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://brijsingla.dev/?s={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}

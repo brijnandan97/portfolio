@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Why Next.js Is the Best Framework in 2024",
+      "url": "https://brijsingla.dev/blog/why-nextjs-best-framework-2024",
+      "datePublished": "2024-12-15",
+      "dateModified": "2024-12-15",
+      "author": {
+        "@type": "Person",
+        "@id": "https://brijsingla.dev/#person",
+        "name": "Brij Singla",
+        "url": "https://brijsingla.dev/about"
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://brijsingla.dev/#person"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://brijsingla.dev/blog/why-nextjs-best-framework-2024"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://brijsingla.dev"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://brijsingla.dev/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why Next.js Is the Best Framework in 2024",
+          "item": "https://brijsingla.dev/blog/why-nextjs-best-framework-2024"
+        }
+      ]
+    }
+  ]
+}

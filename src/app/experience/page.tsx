@@ -16,7 +16,7 @@ export default function ExperiencePage() {
       <PageHeader
         eyebrow="Experience"
         title="Eight years,"
-        gradient="four companies"
+        gradient="four roles"
         description="A short timeline of the roles that shaped how I approach product, performance, and teams."
         accent="#ff006e"
       />

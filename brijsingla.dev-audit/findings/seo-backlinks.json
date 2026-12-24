@@ -1,0 +1,84 @@
+{
+  "domain": "brijsingla.dev",
+  "audit_date": "2026-12-24",
+  "tier": 0,
+  "tier_description": "Common Crawl + Verify only",
+  "health_score": null,
+  "health_score_reason": "INSUFFICIENT DATA — Common Crawl timed out (500 MiB download limit exceeded on release cc-main-2026-oct-nov-dec); Bing Webmaster not configured; no known backlinks provided for verification. Fewer than 4 scoring factors have data. A numeric score would be misleading.",
+  "sources": {
+    "commoncrawl": {
+      "status": "error",
+      "error": "Scan exceeded 500 MiB download limit",
+      "release": "cc-main-2026-oct-nov-dec",
+      "confidence": 0.50,
+      "data": null,
+      "interpretation": "Domain is likely absent from or at the tail of the cc-main-2026-oct-nov-dec web graph, consistent with a new or low-crawl-volume personal domain."
+    },
+    "bing_webmaster": {
+      "status": "not_configured",
+      "confidence": null,
+      "data": null
+    },
+    "verify": {
+      "status": "not_run",
+      "note": "No known inbound backlinks provided to verify.",
+      "confidence": null,
+      "data": null
+    }
+  },
+  "scored_factors": [],
+  "skipped_factors": [
+    "referring_domain_count",
+    "domain_quality_distribution",
+    "anchor_text_naturalness",
+    "toxic_link_ratio",
+    "link_velocity_trend",
+    "follow_nofollow_ratio",
+    "geographic_relevance"
+  ],
+  "outbound_links_homepage": [
+    { "url": "https://github.com/brijnandan97", "label": "GitHub profile" },
+    { "url": "https://www.linkedin.com/in/brij-singla-9b567016a/", "label": "LinkedIn profile" },
+    { "url": "https://www.instagram.com/brij_singla/", "label": "Instagram profile" },
+    { "url": "https://corenetwork.in/", "label": "Client: CORE Network" },
+    { "url": "https://www.carrefour.ae/", "label": "Client: Carrefour AE" },
+    { "url": "https://www.kaybeegroup.in/", "label": "Client: KayBee Group" },
+    { "url": "https://beta.alterigo.zsservices.com/login", "label": "Client: AlterIgo (ZS)" }
+  ],
+  "link_building_opportunities": [
+    {
+      "priority": "High",
+      "action": "GitHub README / profile pinned link",
+      "detail": "github.com/brijnandan97 is already linked from homepage. Add brijsingla.dev to the GitHub profile bio and to each live-project repo README (dofollow, high DA)."
+    },
+    {
+      "priority": "High",
+      "action": "LinkedIn featured section + About URL",
+      "detail": "linkedin.com is already linked from homepage. Set brijsingla.dev as the website field and pin it in the Featured section. LinkedIn links are nofollow but drive crawl discovery and referral traffic."
+    },
+    {
+      "priority": "High",
+      "action": "Client site back-links",
+      "detail": "corenetwork.in, kaybeegroup.in and beta.alterigo.zsservices.com are linked as portfolio references. Request a 'Built by Brij Singla' footer credit with a dofollow link on each."
+    },
+    {
+      "priority": "Medium",
+      "action": "Dev.to / Hashnode cross-posts",
+      "detail": "Five blog posts exist at brijsingla.dev/blog/*. Cross-posting to Dev.to or Hashnode with canonical pointing back to brijsingla.dev generates indexed referring domains without duplicate-content risk."
+    },
+    {
+      "priority": "Medium",
+      "action": "Indie Hackers / Product Hunt profile",
+      "detail": "Solo developer consultant. Submitting a maker profile or project page on Product Hunt / Indie Hackers creates a dofollow or nofollow link from a high-authority domain."
+    },
+    {
+      "priority": "Low",
+      "action": "Register site with Bing Webmaster Tools",
+      "detail": "Free. Unlocks Tier 1 backlink data for future audits and submits the sitemap (13 URLs including orphaned blog posts) to Bing's index."
+    }
+  ],
+  "recommendations": [
+    "Register Bing Webmaster Tools (free) to unlock Tier 1 backlink data: https://www.bing.com/webmasters",
+    "Add DataForSEO extension for full referring-domain and toxicity scoring: ./extensions/dataforseo/install.sh"
+  ]
+}
