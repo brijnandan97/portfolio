@@ -59,39 +59,14 @@ export default function Hero() {
 
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-10 items-center">
           <div className="min-w-0 text-center lg:text-left">
-            <motion.h1
-              className="display-xl mb-8"
-              style={{ color: "var(--text-heading)" }}
-              initial="hidden"
-              animate="visible"
-              variants={{
-                hidden: {},
-                visible: { transition: { staggerChildren: 0.1, delayChildren: 0.25 } },
-              }}
-            >
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="inline-block serif"
-                  variants={{
-                    hidden: { y: "110%" },
-                    visible: { y: "0%", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
-                  }}
-                >
-                  Real code.
-                </motion.span>
-              </span>
-              <span className="block overflow-hidden">
-                <motion.span
-                  className="inline-block serif text-gradient"
-                  variants={{
-                    hidden: { y: "110%" },
-                    visible: { y: "0%", transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
-                  }}
-                >
-                  Unreal products.
-                </motion.span>
-              </span>
-            </motion.h1>
+            {/* P-02: H1 is the LCP element — it must be visible at first paint,
+                so no initial opacity:0 or transform. Previously used mask-reveal
+                with y: "110%" which hid both lines until JS hydrate + stagger
+                completed (~1.3s on 3G). SSR now renders this directly. */}
+            <h1 className="display-xl mb-8" style={{ color: "var(--text-heading)" }}>
+              <span className="block serif">Real code.</span>
+              <span className="block serif text-gradient">Unreal products.</span>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: 16 }}

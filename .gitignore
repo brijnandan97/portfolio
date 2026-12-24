@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude-seo audit outputs — regenerated on demand, not needed in repo
+brijsingla.dev-audit/
+brijsingla.dev-audit.pre-qw/

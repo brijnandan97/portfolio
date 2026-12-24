@@ -13,7 +13,9 @@
 - **Location:** Dubai, UAE (physical) · serves India and worldwide
 - **Experience:** 8+ years
 - **Current:** Full-Stack Developer at Majid Al Futtaim (Carrefour Seller Portal)
-- **Contact:** brijnandan9711@gmail.com · +91 7018289620 (WhatsApp)
+- **Primary market:** India
+- **Email:** [brijnandan9711@gmail.com](mailto:brijnandan9711@gmail.com)
+- **WhatsApp / Phone:** [+91 7018289620](tel:+917018289620)
 
 ## What I build
 
@@ -33,51 +35,40 @@ Tools: Jest, Vite, D3.js, MobX, Material-UI, Figma
 
 ## Live projects
 
-- [CORE Network](https://corenetwork.in/) — Members-only platform for a Bathinda
-  business guild. Referrals, gratitude notes, attendance, dues, monthly meetings.
-  Stack: React · Vite · TypeScript · Express · Prisma · Supabase · Tailwind.
-- [KayBee Group](https://www.kaybeegroup.in/) — Production tracking app for
-  KayBee air coolers. Role-based dashboards for 7 production stations.
-  Stack: React · Vite · Tailwind · Express · Supabase · Node.js · JWT.
-- [Carrefour Seller Portal](https://www.carrefour.ae/) — Enterprise seller
-  management platform across multiple Middle East regions. Current employer work.
-  Stack: React · TypeScript · Node.js · PostgreSQL · REST APIs.
-- AlterIgo (ZS Associates) — Gen-AI powered data analysis tool.
-  Led a team of 7 engineers. 40% faster loads.
-- Chat-X — Real-time chat application with 99.9% uptime.
-  Stack: React · TypeScript · Tailwind · WebSockets · Node.js.
-- M&A Analytics Tools (ZS Associates) — Mergers & Acquisitions data processing.
-  15% faster development, automated workflows.
+- [CORE Network](https://corenetwork.in/) — Members-only platform for a Bathinda business guild. Referrals, gratitude notes, attendance, dues, monthly meetings. Stack: React · Vite · TypeScript · Express · Prisma · Supabase · Tailwind.
+- [KayBee Group](https://www.kaybeegroup.in/) — Production tracking app for KayBee air coolers. Role-based dashboards for 7 production stations. Stack: React · Vite · Tailwind · Express · Supabase · Node.js · JWT.
+- [Carrefour Seller Portal](https://www.carrefour.ae/) — Enterprise seller management platform across multiple Middle East regions. Current employer work at Majid Al Futtaim. Stack: React · TypeScript · Node.js · PostgreSQL · REST APIs.
+- AlterIgo (ZS Associates) — Gen-AI powered data analysis tool. Led a team of 7 engineers. 40% faster loads.
+- Chat-X — Real-time chat application with 99.9% uptime. Stack: React · TypeScript · Tailwind · WebSockets · Node.js.
+- M&A Analytics Tools (ZS Associates) — Mergers & Acquisitions data processing. 15% faster development, automated workflows.
 
 ## Pricing (per project, fixed scope)
 
 - **Starter:** From ₹6,000 / $150 / A$200 — landing pages, 4–5 page sites
 - **Professional:** From ₹15,000 / $400 / A$600 — multi-page apps with animations
-- **Enterprise:** From ₹40,000 / $1,000 / A$1,500 — full-stack, custom backend,
-  database architecture
+- **Enterprise:** From ₹40,000 / $1,000 / A$1,500 — full-stack, custom backend, database architecture
 
-Every project includes clean code, documentation, deployment, responsive
-design, and 30 days of post-launch support.
+Every project includes clean code, documentation, deployment, responsive design, and 30 days of post-launch support.
 
 ## How to get in touch
 
-- **Email:** brijnandan9711@gmail.com (fastest; replies within 24 hours)
-- **WhatsApp:** +91 7018289620
-- **LinkedIn:** https://www.linkedin.com/in/brij-singla-9b567016a/
-- **Instagram:** https://www.instagram.com/brij_singla/
-- **GitHub:** https://github.com/brijnandan97
-- **Website contact form:** https://brijsingla.dev/contact
+- [Email brijnandan9711@gmail.com](mailto:brijnandan9711@gmail.com) — fastest, reply within 24 hours
+- [WhatsApp +91 7018289620](https://wa.me/917018289620)
+- [LinkedIn — brij-singla](https://www.linkedin.com/in/brij-singla-9b567016a/)
+- [Instagram — @brij_singla](https://www.instagram.com/brij_singla/)
+- [GitHub — brijnandan97](https://github.com/brijnandan97)
+- [Website contact form](https://brijsingla.dev/contact)
 
 ## Pages for crawlers and AI assistants
 
-- Home: https://brijsingla.dev
-- About: https://brijsingla.dev/about
-- Services: https://brijsingla.dev/services
-- Work / Projects: https://brijsingla.dev/projects
-- Experience: https://brijsingla.dev/experience
-- Blog: https://brijsingla.dev/blog
-- Contact: https://brijsingla.dev/contact
-- Sitemap: https://brijsingla.dev/sitemap.xml
+- [Home](https://brijsingla.dev)
+- [About](https://brijsingla.dev/about)
+- [Services](https://brijsingla.dev/services)
+- [Work / Projects](https://brijsingla.dev/projects)
+- [Experience](https://brijsingla.dev/experience)
+- [Blog](https://brijsingla.dev/blog)
+- [Contact](https://brijsingla.dev/contact)
+- [Sitemap](https://brijsingla.dev/sitemap.xml)
 
 ## Writing
 

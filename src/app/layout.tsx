@@ -1,7 +1,32 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Inter, Instrument_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import ThemeProvider from "@/components/ThemeProvider";
+
+// P-01: self-hosted fonts via next/font. Each weight is only shipped once;
+// `display: swap` prevents FOIT; no third-party DNS / TLS / CSS chain.
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-sans",
+  display: "swap",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AuroraBackground from "@/components/AuroraBackground";
@@ -14,15 +39,16 @@ import "./globals.css";
 export const metadata: Metadata = {
   // QW-03: commercial + geographic intent in title (India-first)
   title: "Full-Stack Developer India | React, Next.js — Brij Singla",
+  // I-R3: shortened from 193 → 149 chars to fit SERP snippet (155-160 cap)
   description:
-    "Hire a senior full-stack developer for your web product. React, Next.js, Angular, Node.js. 8+ years across Majid Al Futtaim, ZS Associates, Infosys. Based in Dubai, serving India and worldwide.",
+    "Hire a senior full-stack developer. React, Next.js, Angular, Node.js. 8+ years at Majid Al Futtaim and ZS Associates. Based in Dubai, serving India.",
   metadataBase: new URL("https://brijsingla.dev"),
   alternates: { canonical: "/" },
   // QW-10: meta keywords removed (ignored by Google, served no purpose)
   openGraph: {
     title: "Full-Stack Developer India | React, Next.js — Brij Singla",
     description:
-      "Hire a senior full-stack developer for your web product. React, Next.js, Node.js. 8+ years, serving India and worldwide.",
+      "Hire a senior full-stack developer. React, Next.js, Node.js. 8+ years at Majid Al Futtaim and ZS Associates. Based in Dubai, serving India.",
     type: "website",
     url: "https://brijsingla.dev",
     locale: "en_US",
@@ -32,7 +58,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Full-Stack Developer India | React, Next.js — Brij Singla",
     description:
-      "Hire a senior full-stack developer for your web product. React, Next.js, Node.js. 8+ years, serving India and worldwide.",
+      "Hire a senior full-stack developer. React, Next.js, Node.js. 8+ years at Majid Al Futtaim and ZS Associates.",
     creator: "@brij_singla",
   },
   robots: {
@@ -67,7 +93,7 @@ const jsonLd = {
         "Senior full-stack developer with 8+ years of experience across React, Next.js, Angular, Node.js. Previously at Majid Al Futtaim, ZS Associates and Infosys.",
       url: "https://brijsingla.dev",
       image: "https://brijsingla.dev/profile.png",
-      email: "mailto:brijnandan9711@gmail.com",
+      email: "brijnandan9711@gmail.com",
       telephone: "+91-7018289620",
       address: {
         "@type": "PostalAddress",
@@ -106,7 +132,7 @@ const jsonLd = {
         "Web application development, performance optimization, UI/UX and technical consulting for founders and small teams.",
       url: "https://brijsingla.dev",
       telephone: "+91-7018289620",
-      email: "mailto:brijnandan9711@gmail.com",
+      email: "brijnandan9711@gmail.com",
       image: "https://brijsingla.dev/opengraph-image",
       address: {
         "@type": "PostalAddress",
@@ -162,15 +188,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`scroll-smooth ${inter.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* QW-09: single viewport meta (was duplicated into raw HTML) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
+        {/* P-01: Google Fonts preconnect removed — next/font self-hosts, no 3P chain */}
         {/* QW-01: Inline JSON-LD in a plain HTML script tag so it reaches raw HTML.
             Next.js Script with strategy=beforeInteractive pushed the payload into
             __next_s and left the raw HTML with no parseable schema block — Rich

@@ -7,11 +7,13 @@ export const metadata: Metadata = {
   title: "Blog | Brij Singla - Web Development Insights & Tips",
   description:
     "Practical web development articles on React, Next.js, performance optimization, and building successful web applications. By Brij Singla, Senior Full-Stack Developer.",
+  alternates: { canonical: "/blog" },
   openGraph: {
     title: "Blog | Brij Singla - Web Development Insights",
     description:
       "Practical web development articles on React, Next.js, performance, and freelancing.",
     type: "website",
+    url: "https://brijsingla.dev/blog",
   },
 };
 
