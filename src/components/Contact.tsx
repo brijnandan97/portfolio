@@ -265,18 +265,21 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section-padding relative" ref={ref}>
-      <div className="container-wide">
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] gap-10 lg:gap-14 items-start">
-          {/* LEFT — intro + channels */}
+      <div className="container-wide px-5 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] gap-12 lg:gap-14 items-start">
+          {/* LEFT — intro + channels (second on mobile, first on desktop) */}
           <div className="order-2 lg:order-1 min-w-0">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="mb-10"
+              className="mb-8 sm:mb-10"
             >
               <div className="eyebrow mb-4">All the ways to reach me</div>
-              <h2 className="display-lg mb-4" style={{ color: "var(--text-heading)" }}>
+              <h2
+                className="display-lg mb-4"
+                style={{ color: "var(--text-heading)", fontSize: "clamp(28px, 5.5vw, 80px)" }}
+              >
                 Pick the channel that <span className="text-gradient">works for you</span>
               </h2>
               <p className="max-w-xl text-base sm:text-lg" style={{ color: "var(--text-secondary)" }}>
@@ -284,21 +287,20 @@ export default function Contact() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {channels.map((ch, i) => (
                 <ChannelCard key={ch.label} ch={ch} index={i} isInView={isInView} />
               ))}
             </div>
           </div>
 
-          {/* RIGHT — sticky form */}
+          {/* RIGHT — sticky at desktop only, static on mobile */}
           <motion.form
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
             onSubmit={handleSubmit}
-            className="order-1 lg:order-2 glass-card rounded-3xl p-6 sm:p-8 space-y-5 lg:sticky"
-            style={{ top: "6rem" }}
+            className="order-1 lg:order-2 glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 space-y-5 w-full lg:sticky lg:top-24"
           >
             <div className="mb-2">
               <div className="eyebrow mb-3">Send a brief</div>
