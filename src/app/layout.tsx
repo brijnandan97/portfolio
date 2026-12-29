@@ -37,28 +37,25 @@ import ViewfinderCursor from "@/components/ViewfinderCursor";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  // QW-03: commercial + geographic intent in title (India-first)
   title: "Grow Business with Brij",
-  // I-R3: shortened from 193 → 149 chars to fit SERP snippet (155-160 cap)
   description:
-    "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
+    "Freelance full-stack web developer in India with 8+ years building production React, Next.js, Angular and Node.js apps for startups and enterprise teams.",
   metadataBase: new URL("https://brijsingla.dev"),
   alternates: { canonical: "/" },
-  // QW-10: meta keywords removed (ignored by Google, served no purpose)
   openGraph: {
     title: "Grow Business with Brij",
     description:
-      "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
+      "Freelance full-stack web developer in India with 8+ years building production React, Next.js, Angular and Node.js apps for startups and enterprise teams.",
     type: "website",
     url: "https://brijsingla.dev",
     locale: "en_US",
-    siteName: "brij.",
+    siteName: "Brij Singla",
   },
   twitter: {
     card: "summary_large_image",
     title: "Grow Business with Brij",
     description:
-      "Building websites that ship. Full-stack web development for founders and businesses. React, Next.js, Node.js.",
+      "Freelance full-stack web developer in India with 8+ years building production React, Next.js, Angular and Node.js apps for startups and enterprise teams.",
     creator: "@brij_singla",
   },
   robots: {

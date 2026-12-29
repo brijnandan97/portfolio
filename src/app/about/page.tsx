@@ -4,17 +4,24 @@ import TechStack from "@/components/TechStack";
 import WhyChooseMe from "@/components/WhyChooseMe";
 import PageHeader from "@/components/PageHeader";
 import PageTransition from "@/components/PageTransition";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
-  title: "About · Brij Singla",
+  title: "About Brij Singla — Freelance Full-Stack Developer, India",
   description:
-    "Senior full-stack developer with 8+ years across React, Next.js, Angular, and Node.js. Based in Dubai, UAE.",
+    "8+ years shipping production apps at Majid Al Futtaim, ZS Associates and Infosys. Freelance full-stack developer serving startups and enterprise teams across India.",
   alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
     <PageTransition>
+      <BreadcrumbJsonLd
+        crumbs={[
+          { name: "Home", url: "https://brijsingla.dev" },
+          { name: "About", url: "https://brijsingla.dev/about" },
+        ]}
+      />
       <PageHeader
         eyebrow="About"
         title="A bit about"

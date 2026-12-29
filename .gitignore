@@ -41,5 +41,4 @@ yarn-error.log*
 next-env.d.ts
 
 # claude-seo audit outputs — regenerated on demand, not needed in repo
-brijsingla.dev-audit/
-brijsingla.dev-audit.pre-qw/
+brijsingla.dev-audit*/

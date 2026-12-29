@@ -514,9 +514,12 @@
 
 .testimonial-marquee:hover .testimonial-marquee__track { animation-play-state: paused; }
 
+/* Track holds 4 copies; translating -50% shifts exactly 2 copies out of view.
+   At that moment copies 3+4 occupy the slots that were copies 1+2 at t=0,
+   so the reset to 0 is visually invisible — the loop feels continuous. */
 @keyframes testimonial-scroll {
   from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 10px)); }
+  to { transform: translateX(-50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

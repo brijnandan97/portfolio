@@ -9,6 +9,8 @@ const quickLinks = [
   { name: "Services", href: "/services" },
   { name: "Projects", href: "/projects" },
   { name: "Experience", href: "/experience" },
+  { name: "Blog", href: "/blog" },
+  { name: "Freelance Web Developer, India", href: "/freelance-web-developer-india" },
   { name: "Contact", href: "/contact" },
 ];
 

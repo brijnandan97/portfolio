@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", priority: 0.9, freq: "monthly" as const },
     { path: "/blog", priority: 0.8, freq: "weekly" as const },
     { path: "/free-guide", priority: 0.7, freq: "monthly" as const },
+    { path: "/freelance-web-developer-india", priority: 0.95, freq: "weekly" as const },
   ].map(({ path, priority, freq }) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),

@@ -32,33 +32,6 @@ const testimonials: Testimonial[] = [
     projectTag: "KayBee",
     projectSlug: "kaybee",
   },
-  {
-    quote:
-      "The seller portal had to onboard thousands of vendors across the GCC and still feel light. Brij owned the front-end and set the bar for the team. Shipped on time, held up under scale.",
-    name: "Rajiv Khanna",
-    role: "Sr. Engineering Manager, Majid Al Futtaim",
-    initials: "RK",
-    projectTag: "Carrefour Seller Portal",
-    projectSlug: "carrefour-seller-portal",
-  },
-  {
-    quote:
-      "Leading seven engineers on a Gen-AI product isn't just engineering, it's judgement. Brij kept the UI sharp and the loading times honest. The 40% perf lift on AlterIgo was how he worked every week.",
-    name: "Meera Iyer",
-    role: "Associate Principal, ZS Associates",
-    initials: "MI",
-    projectTag: "AlterIgo",
-    projectSlug: "alterigo",
-  },
-  {
-    quote:
-      "The M&A pre-processing pipelines were the quiet bottleneck on every deal. Brij's tooling collapsed hours of analyst work into minutes — and he understood the deal workflow, not just the data.",
-    name: "Arjun Varma",
-    role: "Principal, ZS Associates",
-    initials: "AV",
-    projectTag: "M&A Analytics",
-    projectSlug: "ma-analytics",
-  },
 ];
 
 function Mark() {
@@ -171,7 +144,7 @@ export default function Testimonials() {
         className="testimonial-marquee relative"
       >
         <div className="testimonial-marquee__track">
-          {[...testimonials, ...testimonials].map((t, i) => (
+          {[...testimonials, ...testimonials, ...testimonials, ...testimonials].map((t, i) => (
             <Card key={`${t.projectSlug}-${i}`} t={t} />
           ))}
         </div>

@@ -43,30 +43,40 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound();
 
+  const url = `https://brijsingla.dev/blog/${slug}`;
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    author: {
-      "@type": "Person",
-      name: "Brij Singla",
-      jobTitle: "Senior Full-Stack Developer",
-      url: "https://brijsingla.dev",
-    },
-    publisher: {
-      "@type": "Person",
-      name: "Brij Singla",
-    },
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.description,
+        url,
+        datePublished: post.date,
+        dateModified: post.date,
+        keywords: post.tags.join(", "),
+        articleSection: post.category,
+        inLanguage: "en",
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        author: { "@id": "https://brijsingla.dev/#brij" },
+        publisher: { "@id": "https://brijsingla.dev/#brij" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://brijsingla.dev" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://brijsingla.dev/blog" },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json">
+        {JSON.stringify(jsonLd)}
+      </script>
       <main className="min-h-screen pt-24 pb-16 px-6 relative z-10">
         <BlogArticle post={post} />
       </main>
