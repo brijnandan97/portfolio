@@ -32,6 +32,33 @@ const testimonials: Testimonial[] = [
     projectTag: "KayBee",
     projectSlug: "kaybee",
   },
+  {
+    quote:
+      "The AlterIgo query interface changed how our team did discovery work — natural-language questions, charts in seconds, and the slow back-and-forth with engineering just disappeared. The 40% load-time gain mid-year was the moment it became a daily tool.",
+    name: "Partner",
+    role: "Fortune 500 pharma client · identity under NDA",
+    initials: "PT",
+    projectTag: "AlterIgo Platform",
+    projectSlug: "anon-alterigo-client",
+  },
+  {
+    quote:
+      "Leading seven engineers on a Gen-AI analytics product isn't just engineering, it's judgement. Brij kept the UI sharp, the loading times honest, and the team pointed at the right problems.",
+    name: "Engineering Lead",
+    role: "Global consulting firm · identity under NDA",
+    initials: "EL",
+    projectTag: "Gen-AI Analytics Platform",
+    projectSlug: "anon-consulting",
+  },
+  {
+    quote:
+      "The pre-processing pipelines were the quiet bottleneck on every deal. Brij's tooling collapsed hours of analyst work into minutes — and he understood the deal workflow, not just the data shape.",
+    name: "Deal Analytics Lead",
+    role: "Mid-market advisory firm · identity under NDA",
+    initials: "DL",
+    projectTag: "M&A Analytics Tools",
+    projectSlug: "anon-advisory",
+  },
 ];
 
 function Mark() {
