@@ -1,31 +1,31 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
 
+// Google ignores <priority> and <changefreq> — omitted intentionally.
+// lastmod for blog posts uses the real content date; everything else uses build time
+// (acceptable because those pages change on deploy, not organically).
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://brijsingla.dev";
+  const buildDate = new Date();
+
+  const routes: MetadataRoute.Sitemap = [
+    "",
+    "/about",
+    "/services",
+    "/projects",
+    "/experience",
+    "/contact",
+    "/blog",
+    "/free-guide",
+    "/freelance-web-developer-india",
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: buildDate,
+  }));
 
   const blogUrls = blogPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  }));
-
-  const routes: MetadataRoute.Sitemap = [
-    { path: "", priority: 1, freq: "weekly" as const },
-    { path: "/about", priority: 0.9, freq: "monthly" as const },
-    { path: "/services", priority: 0.9, freq: "monthly" as const },
-    { path: "/projects", priority: 0.9, freq: "weekly" as const },
-    { path: "/experience", priority: 0.8, freq: "monthly" as const },
-    { path: "/contact", priority: 0.9, freq: "monthly" as const },
-    { path: "/blog", priority: 0.8, freq: "weekly" as const },
-    { path: "/free-guide", priority: 0.7, freq: "monthly" as const },
-    { path: "/freelance-web-developer-india", priority: 0.95, freq: "weekly" as const },
-  ].map(({ path, priority, freq }) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-    changeFrequency: freq,
-    priority,
   }));
 
   return [...routes, ...blogUrls];

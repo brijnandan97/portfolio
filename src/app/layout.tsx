@@ -200,6 +200,20 @@ export default function RootLayout({
         <script type="application/ld+json">
           {JSON.stringify(jsonLd)}
         </script>
+        {/* Google Tag Manager (GTM-M83XNDBX). afterInteractive = loads after hydration,
+            doesn't block LCP or the main thread during initial paint. */}
+        <Script
+          id="gtm-src"
+          strategy="afterInteractive"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-M83XNDBX"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </head>
       <body className="min-h-screen antialiased">
         <Script id="no-flash-theme" strategy="beforeInteractive">
