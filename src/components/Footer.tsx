@@ -85,11 +85,11 @@ export default function Footer() {
       <div className="container-wide py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-10">
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="text-3xl font-bold text-gradient inline-block mb-4">
-              BS.
+            <Link href="/" aria-label="ho jao online — home" className="inline-block mb-5">
+              <span className="brand-wordmark brand-wordmark--footer" role="img" aria-label="ho jao online" />
             </Link>
             <p className="text-sm leading-relaxed mb-6" style={{ color: "var(--text-muted)" }}>
-              Senior full-stack developer building fast, beautiful web products that drive business results.
+              Freelance full-stack web development in India — React, Next.js, Node.js builds that ship and scale. Led by Brij Singla.
             </p>
             <div className="flex flex-wrap gap-2.5">
               {socials.map((s) => (
@@ -167,7 +167,7 @@ export default function Footer() {
           className="border-t mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
           style={{ borderColor: "var(--border-color)", color: "var(--text-muted)" }}
         >
-          <p>© {new Date().getFullYear()} Brij Singla. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} ho jao online — by Brij Singla. All rights reserved.</p>
           <p>Designed and built in-house with Next.js, Tailwind and a lot of coffee.</p>
         </div>
       </div>

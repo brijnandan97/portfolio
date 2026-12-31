@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://brijsingla.dev",
     locale: "en_US",
-    siteName: "Brij Singla",
+    siteName: "ho jao online",
   },
   twitter: {
     card: "summary_large_image",
@@ -124,7 +124,7 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": "https://brijsingla.dev/#service",
-      name: "Brij Singla — Web Development Consultancy",
+      name: "ho jao online — Web Development by Brij Singla",
       description:
         "Web application development, performance optimization, UI/UX and technical consulting for founders and small teams.",
       url: "https://brijsingla.dev",
@@ -157,7 +157,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": "https://brijsingla.dev/#website",
       url: "https://brijsingla.dev",
-      name: "brij.",
+      name: "ho jao online",
       publisher: { "@id": "https://brijsingla.dev/#brij" },
       inLanguage: "en",
     },

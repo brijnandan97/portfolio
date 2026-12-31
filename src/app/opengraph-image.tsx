@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "Building websites · Brij Singla";
+export const alt = "ho jao online — Web Development by Brij Singla";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -58,7 +58,7 @@ export default async function OpenGraphImage() {
               display: "flex",
             }}
           >
-            BUILD
+            ONLINE
           </span>
         </div>
 
@@ -107,7 +107,7 @@ export default async function OpenGraphImage() {
               letterSpacing: "-0.03em",
             }}
           >
-            <span>brij</span>
+            <span>ho jao online</span>
             <span style={{ color: "#ffffff" }}>.</span>
           </div>
           <div
@@ -153,7 +153,7 @@ export default async function OpenGraphImage() {
               display: "flex",
             }}
           >
-            Senior Full-Stack Developer · 8+ years
+            Freelance Full-Stack Developer, India · 8+ years
           </div>
           <div
             style={{

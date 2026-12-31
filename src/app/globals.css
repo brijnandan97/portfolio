@@ -514,6 +514,24 @@
 
 .testimonial-marquee:hover .testimonial-marquee__track { animation-play-state: paused; }
 
+/* ho jao online brand wordmark — fills with currentColor so it follows the theme.
+   One SVG asset serves both dark and light modes. Aspect ratio 1289:240 ~ 5.37:1. */
+.brand-wordmark {
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask-image: url(/hojaoonline-wordmark-black.svg);
+  mask-image: url(/hojaoonline-wordmark-black.svg);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: left center;
+  mask-position: left center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  color: var(--text-heading);
+}
+.brand-wordmark--nav   { width: 128px; height: 24px; }
+.brand-wordmark--footer { width: 160px; height: 30px; }
+
 /* Track holds 4 copies; translating -50% shifts exactly 2 copies out of view.
    At that moment copies 3+4 occupy the slots that were copies 1+2 at t=0,
    so the reset to 0 is visually invisible — the loop feels continuous. */

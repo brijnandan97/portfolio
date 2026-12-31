@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#000000"/>
-  <path d="M 10 18 L 10 10 L 18 10" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>
-  <path d="M 46 10 L 54 10 L 54 18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>
-  <path d="M 10 46 L 10 54 L 18 54" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>
-  <path d="M 46 54 L 54 54 L 54 46" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="square"/>
-  <text x="30" y="40" font-family="'Instrument Sans', Inter, system-ui, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="-0.5">BS</text>
-  <circle cx="44" cy="40" r="2.5" fill="#ffffff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#050505"/><path fill-rule="evenodd" fill="#ffffff" d="M385.20 325.00H694.80A215.00 215.00 0 0 1 694.80 755.00H385.20A215.00 215.00 0 0 1 385.20 325.00ZM535.70 540.00a159.10 159.10 0 1 0 318.20 0a159.10 159.10 0 1 0 -318.20 0Z"/></svg>

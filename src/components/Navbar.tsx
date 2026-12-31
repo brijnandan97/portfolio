@@ -163,10 +163,10 @@ export default function Navbar() {
       >
         <Link
           href="/"
-          className="font-display font-bold text-lg flex items-baseline gap-0.5 px-3 sm:px-4 lowercase tracking-tight"
-          style={{ color: "var(--text-heading)" }}
+          aria-label="ho jao online — home"
+          className="flex items-center px-3 sm:px-4"
         >
-          brij<span style={{ color: "var(--accent-primary)" }}>.</span>
+          <span className="brand-wordmark brand-wordmark--nav" role="img" aria-label="ho jao online" />
         </Link>
 
         <DesktopNavLinks pathname={pathname} links={navLinks} />
